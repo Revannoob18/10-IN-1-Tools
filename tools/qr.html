@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator - Utility Tools Hub</title>
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        body { background: #0a0a0a !important; transition: none !important; }
+        html { background: #0a0a0a !important; }
+    </style>
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/4.0.2/jsQR.min.js"></script>
+</head>
+<body>
+    <header class="tool-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="../assets/logo.svg" alt="Utility Tools Hub Logo">
+                    <span>Utility Tools Hub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../main.html">Tools</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tool-main">
+        <div class="container">
+            <div class="tool-content">
+                <h1 class="tool-title">QR Code Generator</h1>
+                <p class="tool-description">Create, scan, and manage QR codes with advanced features</p>
+
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-label">Total Generated:</span>
+                        <span class="status-value" id="total-generated">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Total Scanned:</span>
+                        <span class="status-value" id="total-scanned">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Last Activity:</span>
+                        <span class="status-value" id="last-activity">Never</span>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="password-tabs qr-tabs">
+                    <button class="tab-btn active" data-tab="generator">
+                        <span>🎨</span> Generator
+                    </button>
+                    <button class="tab-btn" data-tab="scanner">
+                        <span>📱</span> Scanner
+                    </button>
+                    <button class="tab-btn" data-tab="batch">
+                        <span>📦</span> Batch
+                    </button>
+                    <button class="tab-btn" data-tab="history">
+                        <span>📚</span> History
+                    </button>
+                </div>
+
+                <!-- Generator Tab -->
+                <div id="generator-content" class="password-content qr-content active">
+                    <div class="generator-section">
+                        <div class="generator-header">
+                            <h3>QR Code Generator</h3>
+                            <div class="generator-controls">
+                                <button class="action-btn" id="clear-generator" title="Clear">🗑️</button>
+                                <button class="action-btn" id="copy-url" title="Copy URL">📋</button>
+                            </div>
+                        </div>
+
+                        <!-- Input Section -->
+                        <div class="qr-input-section">
+                            <div class="input-group">
+                                <label for="qr-text">Content</label>
+                                <textarea id="qr-text" placeholder="Enter text, URL, or data to encode..." rows="4"></textarea>
+                            </div>
+
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label for="qr-size">Size</label>
+                                    <select id="qr-size">
+                                        <option value="256">Small (256x256)</option>
+                                        <option value="512" selected>Medium (512x512)</option>
+                                        <option value="1024">Large (1024x1024)</option>
+                                        <option value="2048">Extra Large (2048x2048)</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="qr-format">Format</label>
+                                    <select id="qr-format">
+                                        <option value="png" selected>PNG</option>
+                                        <option value="svg">SVG</option>
+                                        <option value="jpeg">JPEG</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="qr-correction">Error Correction</label>
+                                    <select id="qr-correction">
+                                        <option value="L">Low (7%)</option>
+                                        <option value="M" selected>Medium (15%)</option>
+                                        <option value="Q">Quartile (25%)</option>
+                                        <option value="H">High (30%)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Advanced Options -->
+                            <div class="advanced-options">
+                                <div class="option-group">
+                                    <div class="option-label">
+                                        <input type="checkbox" id="qr-margin">
+                                        <label for="qr-margin">Include Margin</label>
+                                    </div>
+                                    <div class="option-label">
+                                        <input type="checkbox" id="qr-dark" checked>
+                                        <label for="qr-dark">Dark QR Code</label>
+                                    </div>
+                                    <div class="option-label">
+                                        <input type="checkbox" id="qr-auto-color">
+                                        <label for="qr-auto-color">Auto-detect Content Type</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <div class="generate-section">
+                            <button id="generate-qr-btn" class="generate-btn">
+                                <span>🎨</span> Generate QR Code
+                            </button>
+                            <div class="generate-info">
+                                <span id="qr-entropy">Entropy: 0 bits</span>
+                                <span id="qr-capacity">Capacity: 0 chars</span>
+                            </div>
+                        </div>
+
+                        <!-- QR Display -->
+                        <div class="qr-display-section">
+                            <div class="qr-display-container">
+                                <div class="qr-placeholder" id="qr-placeholder">
+                                    <div class="placeholder-icon">📱</div>
+                                    <div class="placeholder-text">QR Code will appear here</div>
+                                </div>
+                                <canvas id="qr-canvas" style="display: none;"></canvas>
+                                <div id="qr-svg" style="display: none;"></div>
+                            </div>
+
+                            <div class="qr-actions" id="qr-actions" style="display: none;">
+                                <button id="download-qr-btn" class="action-btn">
+                                    <span>💾</span> Download
+                                </button>
+                                <button id="copy-qr-btn" class="action-btn">
+                                    <span>📋</span> Copy Image
+                                </button>
+                                <button id="share-qr-btn" class="action-btn">
+                                    <span>📤</span> Share
+                                </button>
+                                <button id="save-qr-btn" class="action-btn">
+                                    <span>⭐</span> Save
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Content Analysis -->
+                        <div class="content-analysis" id="content-analysis">
+                            <h4>Content Analysis</h4>
+                            <div class="analysis-grid">
+                                <div class="analysis-item">
+                                    <div class="analysis-icon">📝</div>
+                                    <div class="analysis-content">
+                                        <div class="analysis-title">Type</div>
+                                        <div class="analysis-value" id="content-type">Text</div>
+                                    </div>
+                                </div>
+                                <div class="analysis-item">
+                                    <div class="analysis-icon">📏</div>
+                                    <div class="analysis-content">
+                                        <div class="analysis-title">Length</div>
+                                        <div class="analysis-value" id="content-length">0</div>
+                                    </div>
+                                </div>
+                                <div class="analysis-item">
+                                    <div class="analysis-icon">🔒</div>
+                                    <div class="analysis-content">
+                                        <div class="analysis-title">Security</div>
+                                        <div class="analysis-value" id="content-security">Safe</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scanner Tab -->
+                <div id="scanner-content" class="password-content qr-content">
+                    <div class="analyzer-section">
+                        <div class="analyzer-header">
+                            <h3>QR Code Scanner</h3>
+                            <p class="analyzer-info">Upload an image or use your camera to scan QR codes</p>
+                        </div>
+
+                        <!-- Scan Methods -->
+                        <div class="scan-methods">
+                            <div class="method-tabs">
+                                <button class="method-btn active" data-method="upload">
+                                    <span>📁</span> Upload Image
+                                </button>
+                                <button class="method-btn" data-method="camera">
+                                    <span>📷</span> Camera
+                                </button>
+                            </div>
+
+                            <!-- Upload Method -->
+                            <div id="upload-method" class="method-content active">
+                                <div class="file-upload">
+                                    <input type="file" id="qr-file" accept="image/*" multiple>
+                                    <div class="upload-area" id="upload-area">
+                                        <div class="upload-icon">📁</div>
+                                        <div class="upload-text">Drop QR code images here or click to browse</div>
+                                        <div class="upload-subtext">Supports PNG, JPG, JPEG, GIF, WebP</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Camera Method -->
+                            <div id="camera-method" class="method-content">
+                                <div class="camera-section">
+                                    <video id="camera-video" autoplay playsinline></video>
+                                    <canvas id="camera-canvas" style="display: none;"></canvas>
+                                    <div class="camera-controls">
+                                        <button id="start-camera-btn" class="action-btn">
+                                            <span>📷</span> Start Camera
+                                        </button>
+                                        <button id="capture-btn" class="action-btn" style="display: none;">
+                                            <span>📸</span> Capture
+                                        </button>
+                                        <button id="stop-camera-btn" class="action-btn" style="display: none;">
+                                            <span>⏹️</span> Stop
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scan Results -->
+                        <div class="scan-results" id="scan-results">
+                            <div class="empty-state">
+                                <div class="empty-icon">📱</div>
+                                <div class="empty-text">No QR codes scanned yet</div>
+                                <div class="empty-subtext">Upload an image or use camera to get started</div>
+                            </div>
+                        </div>
+
+                        <!-- Batch Scan -->
+                        <div class="batch-scan" id="batch-scan" style="display: none;">
+                            <h4>Batch Scan Results</h4>
+                            <div class="batch-results-list" id="batch-results-list"></div>
+                            <div class="batch-actions">
+                                <button id="export-batch-scan-btn" class="action-btn">
+                                    <span>💾</span> Export Results
+                                </button>
+                                <button id="clear-batch-scan-btn" class="action-btn secondary">
+                                    <span>🗑️</span> Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch Tab -->
+                <div id="batch-content" class="password-content qr-content">
+                    <div class="batch-section">
+                        <div class="batch-header">
+                            <h3>Batch QR Code Generation</h3>
+                            <p class="batch-info">Generate multiple QR codes from a list of content</p>
+                        </div>
+
+                        <div class="batch-controls">
+                            <div class="batch-inputs">
+                                <div class="input-group">
+                                    <label for="batch-content">Content (one per line)</label>
+                                    <textarea id="batch-content" placeholder="https://example.com/page1&#10;https://example.com/page2&#10;Contact information&#10;WiFi:SSID:password" rows="8"></textarea>
+                                </div>
+
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label for="batch-size">Size</label>
+                                        <select id="batch-size">
+                                            <option value="256">Small (256x256)</option>
+                                            <option value="512" selected>Medium (512x512)</option>
+                                            <option value="1024">Large (1024x1024)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label for="batch-format">Format</label>
+                                        <select id="batch-format">
+                                            <option value="png" selected>PNG</option>
+                                            <option value="svg">SVG</option>
+                                            <option value="jpeg">JPEG</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="batch-actions">
+                                <button id="generate-batch-qr-btn" class="batch-btn">
+                                    <span>🎨</span> Generate Batch
+                                </button>
+                                <button id="preview-batch-btn" class="batch-btn secondary">
+                                    <span>👁️</span> Preview
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Batch Results -->
+                        <div class="batch-results">
+                            <div class="results-header">
+                                <h4>Generated QR Codes</h4>
+                                <div class="results-actions">
+                                    <button id="select-all-batch-btn" class="action-btn">Select All</button>
+                                    <button id="download-batch-btn" class="action-btn">Download Selected</button>
+                                    <button id="zip-batch-btn" class="action-btn">Download ZIP</button>
+                                </div>
+                            </div>
+
+                            <div class="batch-grid" id="batch-grid">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📦</div>
+                                    <div class="empty-text">No batch QR codes generated</div>
+                                    <div class="empty-subtext">Enter content above and click Generate Batch</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div id="history-content" class="password-content qr-content">
+                    <div class="history-section">
+                        <div class="history-header">
+                            <h3>QR Code History</h3>
+                            <div class="history-controls">
+                                <select id="history-filter">
+                                    <option value="all">All Activities</option>
+                                    <option value="generated">Generated</option>
+                                    <option value="scanned">Scanned</option>
+                                    <option value="saved">Saved</option>
+                                </select>
+                                <button class="clear-history-btn">
+                                    <span>🗑️</span> Clear History
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="history-list" id="history-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">📚</div>
+                                <div class="empty-text">No QR code history yet</div>
+                                <div class="empty-subtext">Your activities will appear here</div>
+                            </div>
+                        </div>
+
+                        <!-- History Stats -->
+                        <div class="history-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon">🎨</div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="stat-generated">0</div>
+                                    <div class="stat-label">Generated</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">📱</div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="stat-scanned">0</div>
+                                    <div class="stat-label">Scanned</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">⭐</div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="stat-saved">0</div>
+                                    <div class="stat-label">Saved</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Utility Tools Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/tools.js"></script>
+    <script src="../js/qr.js"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech-to-Text - Utility Tools Hub</title>
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        body { background: #0a0a0a !important; transition: none !important; }
+        html { background: #0a0a0a !important; }
+    </style>
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <header class="tool-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="../assets/logo.svg" alt="Utility Tools Hub Logo">
+                    <span>Utility Tools Hub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../main.html">Tools</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tool-main">
+        <div class="container">
+            <div class="tool-content">
+                <h1 class="tool-title">Speech-to-Text</h1>
+                <p class="tool-description">Advanced speech recognition with premium features</p>
+
+                <div class="stt-tool">
+                    <!-- Status Bar -->
+                    <div class="status-bar">
+                        <div class="status-item">
+                            <span class="status-icon">🎤</span>
+                            <span class="status-text">Ready</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-icon">📝</span>
+                            <span class="status-text">0 words</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-icon">⏱️</span>
+                            <span class="status-text">00:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Tab Navigation -->
+                    <div class="stt-tabs">
+                        <button class="tab-btn active" data-tab="basic">
+                            <span>📝</span> Basic
+                        </button>
+                        <button class="tab-btn" data-tab="advanced">
+                            <span>⚙️</span> Advanced
+                        </button>
+                        <button class="tab-btn" data-tab="batch">
+                            <span>📁</span> Batch
+                        </button>
+                        <button class="tab-btn" data-tab="history">
+                            <span>📚</span> History
+                        </button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div id="basic-tab" class="stt-content active">
+                        <!-- Recording Section -->
+                        <div class="recording-section">
+                            <div class="recording-controls">
+                                <button id="record-btn" class="record-btn start">
+                                    <span>🎤</span>
+                                    Start Recording
+                                </button>
+                                <button id="pause-btn" class="record-btn pause" disabled>
+                                    <span>⏸️</span>
+                                    Pause
+                                </button>
+                                <button id="resume-btn" class="record-btn resume" disabled>
+                                    <span>▶️</span>
+                                    Resume
+                                </button>
+                                <button id="stop-btn" class="record-btn stop" disabled>
+                                    <span>⏹️</span>
+                                    Stop
+                                </button>
+                            </div>
+
+                            <!-- Waveform Visualization -->
+                            <div class="waveform-container">
+                                <canvas id="waveform-canvas"></canvas>
+                                <div class="waveform-overlay">
+                                    <div class="recording-indicator">
+                                        <div class="indicator-pulse"></div>
+                                        <span>Recording...</span>
+                                    </div>
+                                    <div class="time-display" id="time-display">00:00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Output Section -->
+                        <div class="output-section">
+                            <div class="output-header">
+                                <h3>Transcribed Text</h3>
+                                <div class="output-actions">
+                                    <button class="action-btn" id="copy-btn" title="Copy to clipboard">
+                                        <span>📋</span>
+                                    </button>
+                                    <button class="action-btn" id="download-btn" title="Download as text file">
+                                        <span>💾</span>
+                                    </button>
+                                    <button class="action-btn" id="clear-btn" title="Clear text">
+                                        <span>🗑️</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="output-container">
+                                <textarea id="output-textarea" placeholder="Transcribed text will appear here..." readonly></textarea>
+                                <div class="text-overlay"></div>
+                            </div>
+                            <div class="output-footer">
+                                <span id="word-count">Words: 0</span>
+                                <span id="confidence-display">Confidence: --</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="advanced-tab" class="stt-content">
+                        <!-- Language Selection -->
+                        <div class="language-section">
+                            <h3>Language Settings</h3>
+                            <div class="language-selector">
+                                <label for="language-select">Recognition Language:</label>
+                                <select id="language-select">
+                                    <option value="en-US">English (US)</option>
+                                    <option value="en-GB">English (UK)</option>
+                                    <option value="es-ES">Spanish</option>
+                                    <option value="fr-FR">French</option>
+                                    <option value="de-DE">German</option>
+                                    <option value="it-IT">Italian</option>
+                                    <option value="pt-BR">Portuguese (Brazil)</option>
+                                    <option value="ja-JP">Japanese</option>
+                                    <option value="ko-KR">Korean</option>
+                                    <option value="zh-CN">Chinese (Mandarin)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Controls -->
+                        <div class="advanced-controls">
+                            <h3>Advanced Options</h3>
+                            <div class="control-grid">
+                                <div class="control-item">
+                                    <label class="control-label">
+                                        <input type="checkbox" id="continuous-mode" checked>
+                                        <span>Continuous Mode</span>
+                                    </label>
+                                    <p class="control-description">Keep listening until manually stopped</p>
+                                </div>
+                                <div class="control-item">
+                                    <label class="control-label">
+                                        <input type="checkbox" id="interim-results" checked>
+                                        <span>Show Interim Results</span>
+                                    </label>
+                                    <p class="control-description">Display partial recognition results</p>
+                                </div>
+                                <div class="control-item">
+                                    <label for="max-alternatives">Max Alternatives:</label>
+                                    <select id="max-alternatives">
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3" selected>3</option>
+                                        <option value="5">5</option>
+                                        <option value="10">10</option>
+                                    </select>
+                                    <p class="control-description">Number of alternative transcriptions</p>
+                                </div>
+                                <div class="control-item">
+                                    <label class="control-label">
+                                        <input type="checkbox" id="auto-punctuation">
+                                        <span>Auto Punctuation</span>
+                                    </label>
+                                    <p class="control-description">Automatically add punctuation</p>
+                                </div>
+                                <div class="control-item">
+                                    <label class="control-label">
+                                        <input type="checkbox" id="noise-suppression">
+                                        <span>Noise Suppression</span>
+                                    </label>
+                                    <p class="control-description">Filter background noise</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Voice Activity Detection -->
+                        <div class="vad-section">
+                            <h3>Voice Activity Detection</h3>
+                            <div class="vad-controls">
+                                <div class="control-item">
+                                    <label class="control-label">
+                                        <input type="checkbox" id="vad-enabled">
+                                        <span>Enable VAD</span>
+                                    </label>
+                                    <p class="control-description">Automatically detect when speech starts and stops</p>
+                                </div>
+                                <div class="slider-container">
+                                    <label for="vad-sensitivity">Sensitivity:</label>
+                                    <input type="range" id="vad-sensitivity" min="0" max="100" value="50">
+                                    <div class="slider-value">50</div>
+                                </div>
+                                <div class="slider-container">
+                                    <label for="vad-threshold">Threshold:</label>
+                                    <input type="range" id="vad-threshold" min="0" max="100" value="30">
+                                    <div class="slider-value">30</div>
+                                </div>
+                                <div class="vad-status">
+                                    <span class="vad-indicator" id="vad-indicator">VAD: Disabled</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="batch-tab" class="stt-content">
+                        <!-- Batch Processing -->
+                        <div class="batch-header">
+                            <h3>Batch Audio Processing</h3>
+                            <p class="batch-info">Upload multiple audio files for batch transcription</p>
+                        </div>
+
+                        <div class="batch-upload">
+                            <div class="upload-zone" id="upload-zone">
+                                <div class="upload-icon">🎵</div>
+                                <div class="upload-text">Drop audio files here or click to browse</div>
+                                <div class="upload-formats">Supports: MP3, WAV, M4A, OGG</div>
+                                <input type="file" id="file-input" multiple accept="audio/*" hidden>
+                            </div>
+                        </div>
+
+                        <div class="batch-queue" id="batch-queue">
+                            <!-- Files will be added here -->
+                        </div>
+
+                        <div class="batch-controls">
+                            <div class="batch-settings">
+                                <div class="setting-item">
+                                    <label>
+                                        <input type="checkbox" id="batch-continuous" checked>
+                                        Process continuously
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label>
+                                        <input type="checkbox" id="batch-timestamps">
+                                        Include timestamps
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="batch-actions">
+                                <button class="batch-btn" id="batch-start-btn">
+                                    <span>🚀</span> Process All Files
+                                </button>
+                                <button class="batch-btn secondary" id="batch-stop-btn" disabled>
+                                    <span>⏹️</span> Stop Processing
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="batch-progress" id="batch-progress" style="display: none;">
+                            <div class="progress-header">
+                                <span class="progress-text">Processing files...</span>
+                                <span class="progress-percent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="history-tab" class="stt-content">
+                        <!-- History Management -->
+                        <div class="history-header">
+                            <h3>Transcription History</h3>
+                            <div class="history-controls">
+                                <select id="history-filter">
+                                    <option value="">All Time</option>
+                                    <option value="today">Today</option>
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                </select>
+                                <button class="clear-history-btn" id="clear-history-btn">
+                                    <span>🗑️</span> Clear History
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="history-list" id="history-list">
+                            <!-- History items will be added here -->
+                        </div>
+
+                        <div class="history-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon">📝</div>
+                                <div class="stat-content">
+                                    <div class="stat-number">0</div>
+                                    <div class="stat-label">Total Transcriptions</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">📊</div>
+                                <div class="stat-content">
+                                    <div class="stat-number">0</div>
+                                    <div class="stat-label">Total Words</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">🎯</div>
+                                <div class="stat-content">
+                                    <div class="stat-number">0%</div>
+                                    <div class="stat-label">Avg Confidence</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Utility Tools Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/tools.js"></script>
+    <script src="../js/stt.js"></script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator - Utility Tools Hub</title>
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        body { background: #0a0a0a !important; transition: none !important; }
+        html { background: #0a0a0a !important; }
+    </style>
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <header class="tool-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="../assets/logo.svg" alt="Utility Tools Hub Logo">
+                    <span>Utility Tools Hub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../main.html">Tools</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tool-main">
+        <div class="container">
+            <div class="tool-content">
+                <h1 class="tool-title">BMI Calculator</h1>
+                <p class="tool-description">Calculate and track your Body Mass Index with advanced health insights</p>
+
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-label">Total Calculations:</span>
+                        <span class="status-value" id="total-calculations">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Average BMI:</span>
+                        <span class="status-value" id="average-bmi">0.0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Last Calculation:</span>
+                        <span class="status-value" id="last-calculation">Never</span>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="password-tabs bmi-tabs">
+                    <button class="tab-btn active" data-tab="calculator">
+                        <span>🧮</span> Calculator
+                    </button>
+                    <button class="tab-btn" data-tab="history">
+                        <span>📊</span> History
+                    </button>
+                    <button class="tab-btn" data-tab="insights">
+                        <span>💡</span> Insights
+                    </button>
+                </div>
+
+                <!-- Calculator Tab -->
+                <div id="calculator-content" class="password-content bmi-content active">
+                    <div class="generator-section">
+                        <div class="generator-header">
+                            <h3>BMI Calculator</h3>
+                            <div class="generator-controls">
+                                <button class="action-btn" id="clear-calculator" title="Clear">🗑️</button>
+                                <button class="action-btn" id="save-calculation" title="Save">💾</button>
+                            </div>
+                        </div>
+
+                        <!-- Input Section -->
+                        <div class="bmi-input-section">
+                            <div class="input-grid">
+                                <div class="input-group">
+                                    <label for="weight">Weight</label>
+                                    <div class="input-with-unit">
+                                        <input type="number" id="weight" placeholder="70.5" step="0.1" min="1" max="500">
+                                        <select id="weight-unit">
+                                            <option value="kg" selected>kg</option>
+                                            <option value="lbs">lbs</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="height">Height</label>
+                                    <div class="input-with-unit">
+                                        <input type="number" id="height" placeholder="170" step="0.1" min="50" max="300">
+                                        <select id="height-unit">
+                                            <option value="cm" selected>cm</option>
+                                            <option value="ft">ft</option>
+                                            <option value="m">m</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="age">Age (optional)</label>
+                                    <input type="number" id="age" placeholder="25" min="1" max="120">
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="gender">Gender (optional)</label>
+                                    <select id="gender">
+                                        <option value="">Select gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Advanced Options -->
+                            <div class="advanced-options">
+                                <div class="option-group">
+                                    <div class="option-label">
+                                        <input type="checkbox" id="detailed-analysis">
+                                        <label for="detailed-analysis">Detailed Health Analysis</label>
+                                    </div>
+                                    <div class="option-label">
+                                        <input type="checkbox" id="save-automatically">
+                                        <label for="save-automatically">Auto-save calculations</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calculate Button -->
+                        <div class="generate-section">
+                            <button id="calculate-bmi-btn" class="generate-btn">
+                                <span>🧮</span> Calculate BMI
+                            </button>
+                            <div class="generate-info">
+                                <span id="bmi-formula">Formula: weight (kg) / [height (m)]²</span>
+                            </div>
+                        </div>
+
+                        <!-- Results Section -->
+                        <div class="bmi-results-section" id="results-section" style="display: none;">
+                            <!-- BMI Result -->
+                            <div class="bmi-result-card">
+                                <div class="result-header">
+                                    <h4>Your BMI Result</h4>
+                                    <div class="bmi-value-display">
+                                        <span class="bmi-number" id="bmi-value">-</span>
+                                        <span class="bmi-unit">kg/m²</span>
+                                    </div>
+                                </div>
+
+                                <div class="bmi-category" id="bmi-category">
+                                    <span class="category-text">-</span>
+                                    <span class="category-icon">-</span>
+                                </div>
+
+                                <!-- BMI Scale Visualization -->
+                                <div class="bmi-scale-container">
+                                    <div class="bmi-scale">
+                                        <div class="scale-marker" id="bmi-marker"></div>
+                                        <div class="scale-segments">
+                                            <div class="scale-segment underweight" data-range="0-18.5">
+                                                <span class="segment-label">Underweight</span>
+                                                <span class="segment-range">&lt; 18.5</span>
+                                            </div>
+                                            <div class="scale-segment normal" data-range="18.5-24.9">
+                                                <span class="segment-label">Normal</span>
+                                                <span class="segment-range">18.5 - 24.9</span>
+                                            </div>
+                                            <div class="scale-segment overweight" data-range="25-29.9">
+                                                <span class="segment-label">Overweight</span>
+                                                <span class="segment-range">25 - 29.9</span>
+                                            </div>
+                                            <div class="scale-segment obese" data-range="30+">
+                                                <span class="segment-label">Obese</span>
+                                                <span class="segment-range">≥ 30</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Health Insights -->
+                            <div class="health-insights" id="health-insights">
+                                <h4>Health Insights</h4>
+                                <div class="insights-grid">
+                                    <div class="insight-item">
+                                        <div class="insight-icon">⚖️</div>
+                                        <div class="insight-content">
+                                            <div class="insight-title">Healthy Weight Range</div>
+                                            <div class="insight-value" id="healthy-range">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="insight-item">
+                                        <div class="insight-icon">📈</div>
+                                        <div class="insight-content">
+                                            <div class="insight-title">Weight Status</div>
+                                            <div class="insight-value" id="weight-status">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="insight-item">
+                                        <div class="insight-icon">🎯</div>
+                                        <div class="insight-content">
+                                            <div class="insight-title">Weight to Lose/Gain</div>
+                                            <div class="insight-value" id="weight-change">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="insight-item">
+                                        <div class="insight-icon">❤️</div>
+                                        <div class="insight-content">
+                                            <div class="insight-title">Health Risk</div>
+                                            <div class="insight-value" id="health-risk">-</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recommendations -->
+                            <div class="recommendations" id="recommendations">
+                                <h4>Personalized Recommendations</h4>
+                                <div class="recommendations-list" id="recommendations-list"></div>
+                            </div>
+
+                            <!-- Share Results -->
+                            <div class="share-section">
+                                <h4>Share Your Results</h4>
+                                <div class="share-actions">
+                                    <button id="copy-results-btn" class="action-btn">
+                                        <span>📋</span> Copy Results
+                                    </button>
+                                    <button id="export-results-btn" class="action-btn">
+                                        <span>💾</span> Export PDF
+                                    </button>
+                                    <button id="share-results-btn" class="action-btn">
+                                        <span>📤</span> Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div id="history-content" class="password-content bmi-content">
+                    <div class="history-section">
+                        <div class="history-header">
+                            <h3>BMI History</h3>
+                            <div class="history-controls">
+                                <select id="history-filter">
+                                    <option value="all">All Calculations</option>
+                                    <option value="recent">Last 30 Days</option>
+                                    <option value="month">This Month</option>
+                                    <option value="year">This Year</option>
+                                </select>
+                                <button class="clear-history-btn">
+                                    <span>🗑️</span> Clear History
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="history-list" id="history-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">📊</div>
+                                <div class="empty-text">No BMI calculations yet</div>
+                                <div class="empty-subtext">Your calculations will appear here</div>
+                            </div>
+                        </div>
+
+                        <!-- History Stats -->
+                        <div class="history-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon">🧮</div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="stat-total">0</div>
+                                    <div class="stat-label">Total</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">📈</div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="stat-average">0.0</div>
+                                    <div class="stat-label">Average BMI</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">🎯</div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="stat-normal">0</div>
+                                    <div class="stat-label">Normal Range</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BMI Trend Chart -->
+                        <div class="bmi-chart" id="bmi-chart">
+                            <h4>BMI Trend</h4>
+                            <div class="chart-placeholder">
+                                <div class="chart-icon">📊</div>
+                                <div class="chart-text">Chart will appear with more data points</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Insights Tab -->
+                <div id="insights-content" class="password-content bmi-content">
+                    <div class="analyzer-section">
+                        <div class="analyzer-header">
+                            <h3>Health Insights & Education</h3>
+                            <p class="analyzer-info">Learn more about BMI and maintain a healthy lifestyle</p>
+                        </div>
+
+                        <!-- BMI Categories Explained -->
+                        <div class="bmi-categories-section">
+                            <h4>BMI Categories Explained</h4>
+                            <div class="categories-grid">
+                                <div class="category-card underweight">
+                                    <div class="category-header">
+                                        <span class="category-icon">🏃</span>
+                                        <h5>Underweight</h5>
+                                        <span class="category-range">&lt; 18.5</span>
+                                    </div>
+                                    <p>Body weight below normal range. May indicate malnutrition or other health issues.</p>
+                                    <div class="category-tips">
+                                        <strong>Tips:</strong> Focus on nutrient-rich foods, strength training, and consult healthcare provider.
+                                    </div>
+                                </div>
+
+                                <div class="category-card normal">
+                                    <div class="category-header">
+                                        <span class="category-icon">✅</span>
+                                        <h5>Normal Weight</h5>
+                                        <span class="category-range">18.5 - 24.9</span>
+                                    </div>
+                                    <p>Body weight within healthy range. Maintain current lifestyle with balanced diet and exercise.</p>
+                                    <div class="category-tips">
+                                        <strong>Tips:</strong> Continue healthy habits, regular check-ups, and stay active.
+                                    </div>
+                                </div>
+
+                                <div class="category-card overweight">
+                                    <div class="category-header">
+                                        <span class="category-icon">⚠️</span>
+                                        <h5>Overweight</h5>
+                                        <span class="category-range">25 - 29.9</span>
+                                    </div>
+                                    <p>Body weight above normal range. May increase risk of certain health conditions.</p>
+                                    <div class="category-tips">
+                                        <strong>Tips:</strong> Gradual weight loss through diet and exercise, consult healthcare provider.
+                                    </div>
+                                </div>
+
+                                <div class="category-card obese">
+                                    <div class="category-header">
+                                        <span class="category-icon">🚨</span>
+                                        <h5>Obese</h5>
+                                        <span class="category-range">≥ 30</span>
+                                    </div>
+                                    <p>Body weight significantly above normal range. Higher risk of serious health conditions.</p>
+                                    <div class="category-tips">
+                                        <strong>Tips:</strong> Seek professional medical advice, comprehensive lifestyle changes needed.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BMI Limitations -->
+                        <div class="bmi-limitations">
+                            <h4>Important Notes About BMI</h4>
+                            <div class="limitations-list">
+                                <div class="limitation-item">
+                                    <span class="limitation-icon">⚖️</span>
+                                    <div class="limitation-content">
+                                        <h5>Not a Perfect Measure</h5>
+                                        <p>BMI doesn't distinguish between muscle and fat, or consider body composition, age, or ethnicity.</p>
+                                    </div>
+                                </div>
+                                <div class="limitation-item">
+                                    <span class="limitation-icon">🏋️</span>
+                                    <div class="limitation-content">
+                                        <h5>Athletes & Muscular Individuals</h5>
+                                        <p>People with high muscle mass may have high BMI but low body fat percentage.</p>
+                                    </div>
+                                </div>
+                                <div class="limitation-item">
+                                    <span class="limitation-icon">👴</span>
+                                    <div class="limitation-content">
+                                        <h5>Age Considerations</h5>
+                                        <p>BMI ranges may not be appropriate for children, elderly, or pregnant individuals.</p>
+                                    </div>
+                                </div>
+                                <div class="limitation-item">
+                                    <span class="limitation-icon">🩺</span>
+                                    <div class="limitation-content">
+                                        <h5>Consult Professionals</h5>
+                                        <p>Always consult healthcare providers for personalized health advice and assessments.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Health Resources -->
+                        <div class="health-resources">
+                            <h4>Health Resources</h4>
+                            <div class="resources-grid">
+                                <a href="#" class="resource-card">
+                                    <span class="resource-icon">🍎</span>
+                                    <div class="resource-content">
+                                        <h5>Nutrition Guide</h5>
+                                        <p>Learn about balanced diet and healthy eating habits</p>
+                                    </div>
+                                </a>
+                                <a href="#" class="resource-card">
+                                    <span class="resource-icon">🏃</span>
+                                    <div class="resource-content">
+                                        <h5>Exercise Plans</h5>
+                                        <p>Find suitable workout routines for your fitness level</p>
+                                    </div>
+                                </a>
+                                <a href="#" class="resource-card">
+                                    <span class="resource-icon">🩺</span>
+                                    <div class="resource-content">
+                                        <h5>Health Check-ups</h5>
+                                        <p>Importance of regular medical examinations</p>
+                                    </div>
+                                </a>
+                                <a href="#" class="resource-card">
+                                    <span class="resource-icon">📚</span>
+                                    <div class="resource-content">
+                                        <h5>Further Reading</h5>
+                                        <p>Educational articles about health and wellness</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Utility Tools Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/tools.js"></script>
+    <script src="../js/bmi.js"></script>
+</body>
+</html>

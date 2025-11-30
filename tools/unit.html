@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter - Utility Tools Hub</title>
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        body { background: #0a0a0a !important; transition: none !important; }
+        html { background: #0a0a0a !important; }
+    </style>
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <header class="tool-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="../assets/logo.svg" alt="Utility Tools Hub Logo">
+                    <span>Utility Tools Hub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../main.html">Tools</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tool-main">
+        <div class="container">
+            <div class="tool-content">
+                <h1 class="tool-title">Unit Converter</h1>
+                <p class="tool-description">Convert between different units of measurement with precision and ease</p>
+
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-label">Total Conversions:</span>
+                        <span class="status-value" id="total-conversions">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Popular Unit:</span>
+                        <span class="status-value" id="popular-unit">Length</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Last Conversion:</span>
+                        <span class="status-value" id="last-conversion">Never</span>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="password-tabs unit-tabs">
+                    <button class="tab-btn active" data-tab="converter">
+                        <span>🔄</span> Converter
+                    </button>
+                    <button class="tab-btn" data-tab="favorites">
+                        <span>⭐</span> Favorites
+                    </button>
+                    <button class="tab-btn" data-tab="batch">
+                        <span>📊</span> Batch
+                    </button>
+                    <button class="tab-btn" data-tab="history">
+                        <span>📈</span> History
+                    </button>
+                </div>
+
+                <!-- Converter Tab -->
+                <div id="converter-content" class="password-content unit-content active">
+                    <div class="generator-section">
+                        <div class="generator-header">
+                            <h3>Unit Converter</h3>
+                            <div class="generator-controls">
+                                <button class="action-btn" id="swap-units" title="Swap Units">🔄</button>
+                                <button class="action-btn" id="add-favorite" title="Add to Favorites">⭐</button>
+                                <button class="action-btn" id="clear-converter" title="Clear">🗑️</button>
+                            </div>
+                        </div>
+
+                        <!-- Unit Category Selection -->
+                        <div class="unit-category-section">
+                            <h4>Select Unit Category</h4>
+                            <div class="category-grid">
+                                <button class="category-btn active" data-category="length">
+                                    <span class="category-icon">📏</span>
+                                    <span class="category-name">Length</span>
+                                </button>
+                                <button class="category-btn" data-category="weight">
+                                    <span class="category-icon">⚖️</span>
+                                    <span class="category-name">Weight</span>
+                                </button>
+                                <button class="category-btn" data-category="temperature">
+                                    <span class="category-icon">🌡️</span>
+                                    <span class="category-name">Temperature</span>
+                                </button>
+                                <button class="category-btn" data-category="area">
+                                    <span class="category-icon">📐</span>
+                                    <span class="category-name">Area</span>
+                                </button>
+                                <button class="category-btn" data-category="volume">
+                                    <span class="category-icon">🧊</span>
+                                    <span class="category-name">Volume</span>
+                                </button>
+                                <button class="category-btn" data-category="time">
+                                    <span class="category-icon">⏰</span>
+                                    <span class="category-name">Time</span>
+                                </button>
+                                <button class="category-btn" data-category="speed">
+                                    <span class="category-icon">💨</span>
+                                    <span class="category-name">Speed</span>
+                                </button>
+                                <button class="category-btn" data-category="data">
+                                    <span class="category-icon">💾</span>
+                                    <span class="category-name">Data</span>
+                                </button>
+                                <button class="category-btn" data-category="energy">
+                                    <span class="category-icon">⚡</span>
+                                    <span class="category-name">Energy</span>
+                                </button>
+                                <button class="category-btn" data-category="pressure">
+                                    <span class="category-icon">🎈</span>
+                                    <span class="category-name">Pressure</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Conversion Interface -->
+                        <div class="conversion-interface">
+                            <div class="conversion-inputs">
+                                <div class="input-group">
+                                    <label for="from-value">From</label>
+                                    <div class="input-with-unit">
+                                        <input type="number" id="from-value" placeholder="Enter value" step="any">
+                                        <select id="from-unit">
+                                            <!-- Units will be populated by JavaScript -->
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="conversion-arrow">
+                                    <span>→</span>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="to-value">To</label>
+                                    <div class="input-with-unit">
+                                        <input type="number" id="to-value" placeholder="Result" readonly>
+                                        <select id="to-unit">
+                                            <!-- Units will be populated by JavaScript -->
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Actions -->
+                            <div class="quick-actions">
+                                <button id="convert-btn" class="convert-btn">
+                                    <span>🔄</span> Convert
+                                </button>
+                                <div class="action-buttons">
+                                    <button id="copy-result-btn" class="action-btn" title="Copy Result">📋</button>
+                                    <button id="precision-btn" class="action-btn" title="Toggle Precision">🎯</button>
+                                    <button id="formula-btn" class="action-btn" title="Show Formula">📝</button>
+                                </div>
+                            </div>
+
+                            <!-- Conversion Formula -->
+                            <div class="conversion-formula" id="formula-display" style="display: none;">
+                                <h4>Conversion Formula</h4>
+                                <div class="formula-content" id="formula-content"></div>
+                            </div>
+
+                            <!-- Unit Information -->
+                            <div class="unit-info" id="unit-info">
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <div class="info-icon">📏</div>
+                                        <div class="info-content">
+                                            <div class="info-title" id="from-unit-name">-</div>
+                                            <div class="info-description" id="from-unit-desc">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="info-icon">🎯</div>
+                                        <div class="info-content">
+                                            <div class="info-title" id="to-unit-name">-</div>
+                                            <div class="info-description" id="to-unit-desc">-</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Favorites Tab -->
+                <div id="favorites-content" class="password-content unit-content">
+                    <div class="favorites-section">
+                        <div class="favorites-header">
+                            <h3>Favorite Conversions</h3>
+                            <p class="favorites-info">Quick access to your most used unit conversions</p>
+                        </div>
+
+                        <div class="favorites-list" id="favorites-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">⭐</div>
+                                <div class="empty-text">No favorites yet</div>
+                                <div class="empty-subtext">Add conversions to favorites for quick access</div>
+                            </div>
+                        </div>
+
+                        <!-- Favorite Templates -->
+                        <div class="favorite-templates">
+                            <h4>Quick Templates</h4>
+                            <div class="templates-grid">
+                                <button class="template-btn" data-template="length-common">
+                                    <span>📏</span> Length (m ↔ ft)
+                                </button>
+                                <button class="template-btn" data-template="weight-common">
+                                    <span>⚖️</span> Weight (kg ↔ lbs)
+                                </button>
+                                <button class="template-btn" data-template="temp-common">
+                                    <span>🌡️</span> Temperature (°C ↔ °F)
+                                </button>
+                                <button class="template-btn" data-template="volume-common">
+                                    <span>🧊</span> Volume (L ↔ gal)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch Tab -->
+                <div id="batch-content" class="password-content unit-content">
+                    <div class="batch-section">
+                        <div class="batch-header">
+                            <h3>Batch Conversion</h3>
+                            <p class="batch-info">Convert multiple values at once</p>
+                        </div>
+
+                        <!-- Batch Input -->
+                        <div class="batch-input-section">
+                            <div class="batch-controls">
+                                <select id="batch-category">
+                                    <option value="length">Length</option>
+                                    <option value="weight">Weight</option>
+                                    <option value="temperature">Temperature</option>
+                                    <option value="area">Area</option>
+                                    <option value="volume">Volume</option>
+                                </select>
+                                <div class="unit-selection">
+                                    <select id="batch-from-unit">
+                                        <!-- Populated by JS -->
+                                    </select>
+                                    <span>to</span>
+                                    <select id="batch-to-unit">
+                                        <!-- Populated by JS -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="batch-values">
+                                <label>Enter values (one per line or comma-separated):</label>
+                                <textarea id="batch-input" placeholder="1.5, 2.3, 5.0, 10.2&#10;or&#10;1.5&#10;2.3&#10;5.0&#10;10.2" rows="6"></textarea>
+                            </div>
+
+                            <div class="batch-actions">
+                                <button id="process-batch-btn" class="convert-btn">
+                                    <span>⚡</span> Process Batch
+                                </button>
+                                <button id="clear-batch-btn" class="action-btn">🗑️ Clear</button>
+                            </div>
+                        </div>
+
+                        <!-- Batch Results -->
+                        <div class="batch-results" id="batch-results" style="display: none;">
+                            <div class="results-header">
+                                <h4>Conversion Results</h4>
+                                <div class="results-actions">
+                                    <button id="copy-batch-btn" class="action-btn">📋 Copy All</button>
+                                    <button id="export-batch-btn" class="action-btn">💾 Export CSV</button>
+                                </div>
+                            </div>
+
+                            <div class="results-table-container">
+                                <table class="results-table" id="batch-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Input</th>
+                                            <th>Result</th>
+                                            <th>Formula</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="batch-table-body">
+                                        <!-- Results will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Batch Statistics -->
+                            <div class="batch-stats">
+                                <div class="stat-item">
+                                    <div class="stat-icon">🔢</div>
+                                    <div class="stat-content">
+                                        <div class="stat-number" id="batch-count">0</div>
+                                        <div class="stat-label">Conversions</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">📊</div>
+                                    <div class="stat-content">
+                                        <div class="stat-number" id="batch-average">0</div>
+                                        <div class="stat-label">Average</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">📈</div>
+                                    <div class="stat-content">
+                                        <div class="stat-number" id="batch-min">0</div>
+                                        <div class="stat-label">Minimum</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">📉</div>
+                                    <div class="stat-content">
+                                        <div class="stat-number" id="batch-max">0</div>
+                                        <div class="stat-label">Maximum</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div id="history-content" class="password-content unit-content">
+                    <div class="history-section">
+                        <div class="history-header">
+                            <h3>Conversion History</h3>
+                            <div class="history-controls">
+                                <select id="history-filter">
+                                    <option value="all">All Conversions</option>
+                                    <option value="today">Today</option>
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                </select>
+                                <button class="clear-history-btn">
+                                    <span>🗑️</span> Clear History
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="history-list" id="history-list">
+                            <div class="empty-state">
+                                <div class="empty-icon">📈</div>
+                                <div class="empty-text">No conversions yet</div>
+                                <div class="empty-subtext">Your conversions will appear here</div>
+                            </div>
+                        </div>
+
+                        <!-- History Stats -->
+                        <div class="history-stats">
+                            <div class="stat-item">
+                                <div class="stat-icon">🔄</div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="history-total">0</div>
+                                    <div class="stat-label">Total</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">⭐</div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="history-favorites">0</div>
+                                    <div class="stat-label">Favorites</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon">📏</div>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="history-length">0</div>
+                                    <div class="stat-label">Length</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Utility Tools Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/tools.js"></script>
+    <script src="../js/unit.js"></script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer - Utility Tools Hub</title>
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        body { background: #0a0a0a !important; transition: none !important; }
+        html { background: #0a0a0a !important; }
+    </style>
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <header class="tool-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="../assets/logo.svg" alt="Utility Tools Hub Logo">
+                    <span>Utility Tools Hub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../main.html">Tools</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tool-main">
+        <div class="container">
+            <div class="tool-content">
+                <h1 class="tool-title">Timer</h1>
+                <p class="tool-description">Advanced countdown timer and stopwatch with presets, history, and multiple timer support</p>
+
+                <!-- Status Bar -->
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-label">Active Timers:</span>
+                        <span class="status-value" id="active-timers">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Total Sessions:</span>
+                        <span class="status-value" id="total-sessions">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Time Saved:</span>
+                        <span class="status-value" id="time-saved">0h 0m</span>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="timer-tabs">
+                    <button class="tab-btn active" data-tab="timers">Timers</button>
+                    <button class="tab-btn" data-tab="presets">Presets</button>
+                    <button class="tab-btn" data-tab="history">History</button>
+                    <button class="tab-btn" data-tab="settings">Settings</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="timer-content">
+                    <!-- Timers Tab -->
+                    <div id="timers-content" class="tab-content active">
+                        <div class="timers-container">
+                            <div class="main-timer-section">
+                                <!-- Timer Type Selector -->
+                                <div class="timer-type-selector">
+                                    <button class="type-btn active" data-type="countdown">
+                                        <span class="type-icon">⏱️</span>
+                                        <span class="type-label">Countdown</span>
+                                    </button>
+                                    <button class="type-btn" data-type="stopwatch">
+                                        <span class="type-icon">🏃</span>
+                                        <span class="type-label">Stopwatch</span>
+                                    </button>
+                                    <button class="type-btn" data-type="interval">
+                                        <span class="type-icon">🔄</span>
+                                        <span class="type-label">Interval</span>
+                                    </button>
+                                </div>
+
+                                <!-- Countdown Timer -->
+                                <div class="timer-section countdown-timer active">
+                                    <div class="timer-header">
+                                        <h3>Countdown Timer</h3>
+                                        <div class="timer-actions">
+                                            <button class="action-btn" id="add-countdown" title="Add Timer">➕</button>
+                                            <button class="action-btn" id="clear-all-countdown" title="Clear All">🗑️</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="time-inputs">
+                                        <div class="time-input">
+                                            <input type="number" id="hours" min="0" max="99" placeholder="00">
+                                            <label>Hours</label>
+                                        </div>
+                                        <div class="time-input">
+                                            <input type="number" id="minutes" min="0" max="59" placeholder="00">
+                                            <label>Minutes</label>
+                                        </div>
+                                        <div class="time-input">
+                                            <input type="number" id="seconds" min="0" max="59" placeholder="00">
+                                            <label>Seconds</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="countdown-display" id="countdown-display">
+                                        <div class="display-time">00:00:00</div>
+                                        <div class="display-label">Set your time</div>
+                                    </div>
+
+                                    <div class="timer-controls">
+                                        <button id="start-countdown" class="control-btn start-btn">
+                                            <span class="btn-icon">▶️</span>
+                                            <span class="btn-text">Start</span>
+                                        </button>
+                                        <button id="pause-countdown" class="control-btn pause-btn" disabled>
+                                            <span class="btn-icon">⏸️</span>
+                                            <span class="btn-text">Pause</span>
+                                        </button>
+                                        <button id="reset-countdown" class="control-btn reset-btn">
+                                            <span class="btn-icon">🔄</span>
+                                            <span class="btn-text">Reset</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="timer-options">
+                                        <div class="option-group">
+                                            <label class="option-label">
+                                                <input type="checkbox" id="repeat-countdown">
+                                                <span class="checkmark"></span>
+                                                Repeat timer
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="checkbox" id="sound-countdown" checked>
+                                                <span class="checkmark"></span>
+                                                Sound notification
+                                            </label>
+                                        </div>
+                                        <div class="option-group">
+                                            <label class="option-label">
+                                                <input type="checkbox" id="notification-countdown" checked>
+                                                <span class="checkmark"></span>
+                                                Browser notification
+                                            </label>
+                                            <label class="option-label">
+                                                <input type="checkbox" id="save-countdown">
+                                                <span class="checkmark"></span>
+                                                Save to history
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Stopwatch Timer -->
+                                <div class="timer-section stopwatch-timer">
+                                    <div class="timer-header">
+                                        <h3>Stopwatch</h3>
+                                        <div class="timer-actions">
+                                            <button class="action-btn" id="fullscreen-stopwatch" title="Fullscreen">⛶</button>
+                                            <button class="action-btn" id="export-laps" title="Export Laps">📄</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="stopwatch-display" id="stopwatch-display">
+                                        <div class="display-time">00:00:00.00</div>
+                                        <div class="display-label">Ready to start</div>
+                                    </div>
+
+                                    <div class="timer-controls">
+                                        <button id="start-stopwatch" class="control-btn start-btn">
+                                            <span class="btn-icon">🏁</span>
+                                            <span class="btn-text">Start</span>
+                                        </button>
+                                        <button id="pause-stopwatch" class="control-btn pause-btn" disabled>
+                                            <span class="btn-icon">⏸️</span>
+                                            <span class="btn-text">Pause</span>
+                                        </button>
+                                        <button id="reset-stopwatch" class="control-btn reset-btn">
+                                            <span class="btn-icon">🔄</span>
+                                            <span class="btn-text">Reset</span>
+                                        </button>
+                                        <button id="lap-stopwatch" class="control-btn lap-btn" disabled>
+                                            <span class="btn-icon">🏷️</span>
+                                            <span class="btn-text">Lap</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="laps-section">
+                                        <div class="laps-header">
+                                            <h4>Lap Times</h4>
+                                            <span class="laps-count" id="laps-count">0 laps</span>
+                                        </div>
+                                        <div class="laps-container" id="laps-container">
+                                            <div class="empty-state">
+                                                <div class="empty-icon">🏷️</div>
+                                                <div class="empty-text">No laps recorded</div>
+                                                <div class="empty-subtext">Start the stopwatch and click Lap to record times</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Interval Timer -->
+                                <div class="timer-section interval-timer">
+                                    <div class="timer-header">
+                                        <h3>Interval Timer</h3>
+                                        <div class="timer-actions">
+                                            <button class="action-btn" id="add-interval" title="Add Interval">➕</button>
+                                            <button class="action-btn" id="clear-intervals" title="Clear All">🗑️</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="interval-setup">
+                                        <div class="interval-inputs">
+                                            <div class="interval-input-group">
+                                                <label>Work Time</label>
+                                                <div class="time-inputs compact">
+                                                    <input type="number" id="work-minutes" min="0" max="59" placeholder="25">
+                                                    <span>:</span>
+                                                    <input type="number" id="work-seconds" min="0" max="59" placeholder="00">
+                                                </div>
+                                            </div>
+                                            <div class="interval-input-group">
+                                                <label>Break Time</label>
+                                                <div class="time-inputs compact">
+                                                    <input type="number" id="break-minutes" min="0" max="59" placeholder="05">
+                                                    <span>:</span>
+                                                    <input type="number" id="break-seconds" min="0" max="59" placeholder="00">
+                                                </div>
+                                            </div>
+                                            <div class="interval-input-group">
+                                                <label>Rounds</label>
+                                                <input type="number" id="rounds" min="1" max="50" value="4">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="interval-display" id="interval-display">
+                                        <div class="interval-status">Ready to start</div>
+                                        <div class="interval-time">00:00</div>
+                                        <div class="interval-round">Round 0 of 0</div>
+                                    </div>
+
+                                    <div class="timer-controls">
+                                        <button id="start-interval" class="control-btn start-btn">
+                                            <span class="btn-icon">▶️</span>
+                                            <span class="btn-text">Start</span>
+                                        </button>
+                                        <button id="pause-interval" class="control-btn pause-btn" disabled>
+                                            <span class="btn-icon">⏸️</span>
+                                            <span class="btn-text">Pause</span>
+                                        </button>
+                                        <button id="reset-interval" class="control-btn reset-btn">
+                                            <span class="btn-icon">🔄</span>
+                                            <span class="btn-text">Reset</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Active Timers List -->
+                            <div class="active-timers-section">
+                                <div class="section-header">
+                                    <h4>Active Timers</h4>
+                                    <span class="timers-count" id="timers-count">0 active</span>
+                                </div>
+                                <div class="active-timers-list" id="active-timers-list">
+                                    <div class="empty-state">
+                                        <div class="empty-icon">⏰</div>
+                                        <div class="empty-text">No active timers</div>
+                                        <div class="empty-subtext">Add timers to see them here</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Presets Tab -->
+                    <div id="presets-content" class="tab-content">
+                        <div class="presets-container">
+                            <div class="presets-header">
+                                <h3>Timer Presets</h3>
+                                <button class="action-btn" id="add-preset" title="Add Custom Preset">➕</button>
+                            </div>
+
+                            <div class="presets-grid">
+                                <!-- Quick Presets -->
+                                <div class="preset-category">
+                                    <h4>Quick Timers</h4>
+                                    <div class="preset-buttons">
+                                        <button class="preset-btn" data-time="60">
+                                            <span class="preset-icon">⚡</span>
+                                            <span class="preset-name">1 Minute</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="300">
+                                            <span class="preset-icon">🚀</span>
+                                            <span class="preset-name">5 Minutes</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="600">
+                                            <span class="preset-icon">💨</span>
+                                            <span class="preset-name">10 Minutes</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="900">
+                                            <span class="preset-icon">🏃</span>
+                                            <span class="preset-name">15 Minutes</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Work Presets -->
+                                <div class="preset-category">
+                                    <h4>Work & Study</h4>
+                                    <div class="preset-buttons">
+                                        <button class="preset-btn" data-time="1500">
+                                            <span class="preset-icon">📚</span>
+                                            <span class="preset-name">25 Minutes</span>
+                                            <span class="preset-desc">Pomodoro</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="2700">
+                                            <span class="preset-icon">💼</span>
+                                            <span class="preset-name">45 Minutes</span>
+                                            <span class="preset-desc">Work Session</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="3600">
+                                            <span class="preset-icon">🏢</span>
+                                            <span class="preset-name">1 Hour</span>
+                                            <span class="preset-desc">Meeting</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="7200">
+                                            <span class="preset-icon">🎯</span>
+                                            <span class="preset-name">2 Hours</span>
+                                            <span class="preset-desc">Deep Work</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Cooking Presets -->
+                                <div class="preset-category">
+                                    <h4>Cooking</h4>
+                                    <div class="preset-buttons">
+                                        <button class="preset-btn" data-time="180">
+                                            <span class="preset-icon">🥚</span>
+                                            <span class="preset-name">3 Minutes</span>
+                                            <span class="preset-desc">Soft Boiled Egg</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="420">
+                                            <span class="preset-icon">🍝</span>
+                                            <span class="preset-name">7 Minutes</span>
+                                            <span class="preset-desc">Pasta</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="900">
+                                            <span class="preset-icon">🍖</span>
+                                            <span class="preset-name">15 Minutes</span>
+                                            <span class="preset-desc">Steak</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="1800">
+                                            <span class="preset-icon">🍗</span>
+                                            <span class="preset-name">30 Minutes</span>
+                                            <span class="preset-desc">Roast Chicken</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Exercise Presets -->
+                                <div class="preset-category">
+                                    <h4>Exercise</h4>
+                                    <div class="preset-buttons">
+                                        <button class="preset-btn" data-time="300">
+                                            <span class="preset-icon">🏋️</span>
+                                            <span class="preset-name">5 Minutes</span>
+                                            <span class="preset-desc">Warm-up</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="1800">
+                                            <span class="preset-icon">💪</span>
+                                            <span class="preset-name">30 Minutes</span>
+                                            <span class="preset-desc">Workout</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="600">
+                                            <span class="preset-icon">🧘</span>
+                                            <span class="preset-name">10 Minutes</span>
+                                            <span class="preset-desc">Meditation</span>
+                                        </button>
+                                        <button class="preset-btn" data-time="120">
+                                            <span class="preset-icon">🏃</span>
+                                            <span class="preset-name">2 Minutes</span>
+                                            <span class="preset-desc">Rest</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Custom Presets -->
+                            <div class="custom-presets">
+                                <h4>Your Custom Presets</h4>
+                                <div class="custom-presets-list" id="custom-presets-list">
+                                    <div class="empty-state">
+                                        <div class="empty-icon">⭐</div>
+                                        <div class="empty-text">No custom presets</div>
+                                        <div class="empty-subtext">Create your own timer presets</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History Tab -->
+                    <div id="history-content" class="tab-content">
+                        <div class="history-container">
+                            <div class="history-header">
+                                <h3>Timer History</h3>
+                                <div class="history-controls">
+                                    <select id="history-filter">
+                                        <option value="all">All Sessions</option>
+                                        <option value="today">Today</option>
+                                        <option value="week">This Week</option>
+                                        <option value="month">This Month</option>
+                                    </select>
+                                    <button class="action-btn" id="export-history" title="Export History">📄</button>
+                                    <button class="action-btn" id="clear-history" title="Clear History">🗑️</button>
+                                </div>
+                            </div>
+
+                            <div class="history-stats">
+                                <div class="stat-item">
+                                    <div class="stat-icon">⏰</div>
+                                    <div class="stat-content">
+                                        <div class="stat-number" id="total-sessions-stat">0</div>
+                                        <div class="stat-label">Total Sessions</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">⏱️</div>
+                                    <div class="stat-content">
+                                        <div class="stat-number" id="total-time-stat">0h 0m</div>
+                                        <div class="stat-label">Time Tracked</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">🏆</div>
+                                    <div class="stat-content">
+                                        <div class="stat-number" id="longest-session-stat">0m</div>
+                                        <div class="stat-label">Longest Session</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">📈</div>
+                                    <div class="stat-content">
+                                        <div class="stat-number" id="avg-session-stat">0m</div>
+                                        <div class="stat-label">Average Session</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="history-list" id="history-list">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📊</div>
+                                    <div class="empty-text">No timer history</div>
+                                    <div class="empty-subtext">Your completed timers will appear here</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div id="settings-content" class="tab-content">
+                        <div class="settings-container">
+                            <div class="settings-section">
+                                <h3>General Settings</h3>
+                                <div class="setting-group">
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="auto-save" checked>
+                                            <span class="checkmark"></span>
+                                            Auto-save timer state
+                                        </label>
+                                        <div class="setting-desc">Automatically save timer progress when closing the page</div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="show-notifications" checked>
+                                            <span class="checkmark"></span>
+                                            Show notifications
+                                        </label>
+                                        <div class="setting-desc">Show browser notifications when timers complete</div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="play-sounds" checked>
+                                            <span class="checkmark"></span>
+                                            Play sounds
+                                        </label>
+                                        <div class="setting-desc">Play audio alerts when timers complete</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3>Timer Behavior</h3>
+                                <div class="setting-group">
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="confirm-reset">
+                                            <span class="checkmark"></span>
+                                            Confirm before reset
+                                        </label>
+                                        <div class="setting-desc">Ask for confirmation before resetting active timers</div>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="keep-screen-on">
+                                            <span class="checkmark"></span>
+                                            Keep screen awake
+                                        </label>
+                                        <div class="setting-desc">Prevent screen from turning off during active timers</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3>Appearance</h3>
+                                <div class="setting-group">
+                                    <div class="setting-item">
+                                        <label class="setting-label">Theme</label>
+                                        <select id="theme-select">
+                                            <option value="auto">Auto (System)</option>
+                                            <option value="light">Light</option>
+                                            <option value="dark" selected>Dark</option>
+                                        </select>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">Font Size</label>
+                                        <select id="font-size-select">
+                                            <option value="small">Small</option>
+                                            <option value="medium" selected>Medium</option>
+                                            <option value="large">Large</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3>Data Management</h3>
+                                <div class="setting-group">
+                                    <button class="setting-btn" id="export-data">Export All Data</button>
+                                    <button class="setting-btn danger" id="clear-all-data">Clear All Data</button>
+                                    <button class="setting-btn" id="reset-settings">Reset to Defaults</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Utility Tools Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/tools.js"></script>
+    <script src="../js/timer.js"></script>
+</body>
+</html>

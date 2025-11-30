@@ -1,0 +1,328 @@
+/* Responsive Styles */
+
+/* Mobile First Approach */
+
+/* Small devices (phones, 576px and up) */
+@media (max-width: 576px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .hero-cta {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .feature-card {
+        padding: 1.5rem;
+    }
+    
+    .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .tool-card {
+        padding: 1.5rem;
+    }
+    
+    .tool-icon {
+        font-size: 2rem;
+    }
+    
+    .tool-card h3 {
+        font-size: 1.2rem;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    .page-subtitle {
+        font-size: 1rem;
+    }
+    
+    .tool-title {
+        font-size: 1.8rem;
+    }
+    
+    .tool-description {
+        font-size: 1rem;
+    }
+    
+    .calculator {
+        padding: 1.5rem;
+        max-width: 100%;
+    }
+    
+    .buttons {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.25rem;
+    }
+    
+    .btn {
+        padding: 0.75rem;
+        font-size: 1rem;
+    }
+    
+    .converter-form {
+        gap: 1rem;
+    }
+    
+    .input-group {
+        max-width: 100%;
+    }
+    
+    .tts-tool,
+    .stt-tool,
+    .password-tool,
+    .qr-tool,
+    .bmi-calculator,
+    .unit-converter,
+    .timer-tool,
+    .compressor-tool {
+        padding: 1.5rem;
+    }
+    
+    .controls {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .speak-btn,
+    .pause-btn,
+    .resume-btn,
+    .stop-btn,
+    .start-btn,
+    .stop-btn,
+    .clear-btn,
+    .generate-btn,
+    .check-btn,
+    .calculate-btn,
+    .convert-btn,
+    .compress-btn,
+    .download-btn,
+    .scan-btn {
+        margin-bottom: 0.5rem;
+    }
+    
+    .input-section {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .bmi-scale {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .scale-item {
+        margin: 0;
+    }
+    
+    .time-inputs {
+        gap: 0.5rem;
+    }
+    
+    .time-input input {
+        width: 60px;
+    }
+    
+    .timer-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .compression-options {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .tool-card {
+        padding: 1.5rem;
+    }
+    
+    .password-tool,
+    .qr-tool {
+        grid-template-columns: 1fr;
+    }
+    
+    .input-section {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .converter-content {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .time-inputs {
+        justify-content: center;
+    }
+    
+    .timer-controls {
+        justify-content: center;
+    }
+    
+    .compression-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .hero-title {
+        font-size: 4rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .password-tool,
+    .qr-tool {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .input-section {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .converter-content {
+        flex-direction: row;
+    }
+    
+    .compression-options {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .tools-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Landscape phones and small devices */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero-section {
+        min-height: auto;
+        padding: 5rem 0;
+    }
+    
+    .hero-content {
+        padding: 1rem;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --glass-bg: rgba(0, 0, 0, 0.8);
+        --glass-border: rgba(255, 255, 255, 0.8);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .particles {
+        animation: none;
+    }
+    
+    .tool-card::before {
+        display: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .navbar,
+    .footer,
+    .hero-bg,
+    .tool-header {
+        display: none !important;
+    }
+    
+    .tool-content {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+    
+    .btn,
+    .tool-btn,
+    .cta-btn {
+        background: #f0f0f0 !important;
+        color: black !important;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+}

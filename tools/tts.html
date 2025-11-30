@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text-to-Speech - Utility Tools Hub</title>
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        body { background: #0a0a0a !important; transition: none !important; }
+        html { background: #0a0a0a !important; }
+    </style>
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <header class="tool-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="../assets/logo.svg" alt="Utility Tools Hub Logo">
+                    <span>Utility Tools Hub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../main.html">Tools</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tool-main">
+        <div class="container">
+            <div class="tool-content">
+                <h1 class="tool-title">Text-to-Speech</h1>
+                <p class="tool-description">Convert written text into natural-sounding speech</p>
+                
+                <div class="tts-tool">
+                    <!-- TTS Header -->
+                    <div class="tts-header">
+                        <div class="tts-tabs">
+                            <button class="tab-btn active" data-tab="basic">
+                                <span class="tab-icon">🎤</span>
+                                <span class="tab-text">Basic</span>
+                            </button>
+                            <button class="tab-btn" data-tab="advanced">
+                                <span class="tab-icon">⚡</span>
+                                <span class="tab-text">Advanced</span>
+                            </button>
+                            <button class="tab-btn" data-tab="batch">
+                                <span class="tab-icon">📦</span>
+                                <span class="tab-text">Batch</span>
+                            </button>
+                            <button class="tab-btn" data-tab="history">
+                                <span class="tab-icon">📚</span>
+                                <span class="tab-text">History</span>
+                            </button>
+                        </div>
+                        <div class="tts-controls">
+                            <button class="control-btn" id="upload-btn" title="Upload Text File">
+                                <span class="upload-icon">📁</span>
+                            </button>
+                            <button class="control-btn" id="export-btn" title="Export Audio">
+                                <span class="export-icon">💾</span>
+                            </button>
+                            <button class="control-btn" id="settings-btn" title="Settings">
+                                <span class="settings-icon">⚙️</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Status Bar -->
+                    <div class="status-bar">
+                        <div class="status-item">
+                            <span class="status-icon">🎵</span>
+                            <span class="status-text" id="voice-status">Voice: Ready</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-icon">📊</span>
+                            <span class="status-text" id="text-stats">0 characters</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-icon">⏱️</span>
+                            <span class="status-text" id="duration">Duration: --</span>
+                        </div>
+                    </div>
+
+                    <!-- Basic Tab -->
+                    <div class="tts-content active" data-tab="basic">
+                        <div class="input-section">
+                            <div class="input-header">
+                                <h3>Enter Text to Convert</h3>
+                                <div class="input-actions">
+                                    <button class="action-btn" id="clear-text" title="Clear Text">
+                                        <span class="clear-icon">🗑️</span>
+                                    </button>
+                                    <button class="action-btn" id="paste-text" title="Paste from Clipboard">
+                                        <span class="paste-icon">📋</span>
+                                    </button>
+                                    <button class="action-btn" id="save-draft" title="Save Draft">
+                                        <span class="save-icon">💾</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="text-input-container">
+                                <textarea id="text-input" placeholder="Enter text to convert to speech...&#10;&#10;Tips:&#10;• Use proper punctuation for better speech&#10;• Add commas for pauses&#10;• Use exclamation marks for emphasis"></textarea>
+                                <div class="text-overlay" id="text-overlay"></div>
+                            </div>
+                            <div class="input-footer">
+                                <div class="character-count">
+                                    <span id="char-count">0</span> / <span id="max-chars">5000</span> characters
+                                </div>
+                                <div class="word-count">
+                                    <span id="word-count">0</span> words
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="voice-section">
+                            <div class="voice-selector">
+                                <h4>Choose Voice</h4>
+                                <div class="voice-grid" id="voice-grid">
+                                    <!-- Voice options will be populated here -->
+                                </div>
+                            </div>
+
+                            <div class="voice-preview">
+                                <h4>Voice Preview</h4>
+                                <div class="preview-controls">
+                                    <button class="preview-btn" id="preview-btn">
+                                        <span class="preview-icon">🔊</span>
+                                        Preview Voice
+                                    </button>
+                                    <div class="preview-text">
+                                        "Hello, this is how I sound!"
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="controls-section">
+                            <div class="control-group">
+                                <label for="rate">
+                                    <span class="control-icon">⚡</span>
+                                    Speed
+                                </label>
+                                <div class="slider-container">
+                                    <input type="range" id="rate" min="0.1" max="3" step="0.1" value="1">
+                                    <div class="slider-track">
+                                        <div class="slider-fill" id="rate-fill"></div>
+                                    </div>
+                                    <span class="slider-value" id="rate-value">1.0x</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="pitch">
+                                    <span class="control-icon">🎵</span>
+                                    Pitch
+                                </label>
+                                <div class="slider-container">
+                                    <input type="range" id="pitch" min="0" max="2" step="0.1" value="1">
+                                    <div class="slider-track">
+                                        <div class="slider-fill" id="pitch-fill"></div>
+                                    </div>
+                                    <span class="slider-value" id="pitch-value">1.0</span>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="volume">
+                                    <span class="control-icon">🔊</span>
+                                    Volume
+                                </label>
+                                <div class="slider-container">
+                                    <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+                                    <div class="slider-track">
+                                        <div class="slider-fill" id="volume-fill"></div>
+                                    </div>
+                                    <span class="slider-value" id="volume-value">100%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="playback-section">
+                            <div class="waveform-container">
+                                <canvas id="waveform-canvas" width="800" height="80"></canvas>
+                                <div class="waveform-overlay">
+                                    <div class="progress-bar" id="progress-bar">
+                                        <div class="progress-fill" id="progress-fill"></div>
+                                    </div>
+                                    <div class="time-display">
+                                        <span id="current-time">0:00</span> / <span id="total-time">0:00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="playback-controls">
+                                <button class="playback-btn" id="speak-btn">
+                                    <span class="play-icon">▶️</span>
+                                    <span class="play-text">Speak</span>
+                                </button>
+                                <button class="playback-btn" id="pause-btn" disabled>
+                                    <span class="pause-icon">⏸️</span>
+                                    <span class="pause-text">Pause</span>
+                                </button>
+                                <button class="playback-btn" id="resume-btn" disabled>
+                                    <span class="resume-icon">▶️</span>
+                                    <span class="resume-text">Resume</span>
+                                </button>
+                                <button class="playback-btn" id="stop-btn" disabled>
+                                    <span class="stop-icon">⏹️</span>
+                                    <span class="stop-text">Stop</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Tab -->
+                    <div class="tts-content" data-tab="advanced">
+                        <div class="advanced-header">
+                            <h3>Advanced Voice Settings</h3>
+                            <div class="preset-selector">
+                                <label for="voice-preset">Preset:</label>
+                                <select id="voice-preset">
+                                    <option value="natural">Natural</option>
+                                    <option value="clear">Clear</option>
+                                    <option value="dramatic">Dramatic</option>
+                                    <option value="gentle">Gentle</option>
+                                    <option value="energetic">Energetic</option>
+                                    <option value="calm">Calm</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="advanced-controls">
+                            <div class="control-row">
+                                <div class="control-group">
+                                    <label for="emphasis">
+                                        <span class="control-icon">💪</span>
+                                        Emphasis
+                                    </label>
+                                    <div class="slider-container">
+                                        <input type="range" id="emphasis" min="0" max="1" step="0.1" value="0.5">
+                                        <div class="slider-track">
+                                            <div class="slider-fill" id="emphasis-fill"></div>
+                                        </div>
+                                        <span class="slider-value" id="emphasis-value">50%</span>
+                                    </div>
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="stability">
+                                        <span class="control-icon">🎯</span>
+                                        Stability
+                                    </label>
+                                    <div class="slider-container">
+                                        <input type="range" id="stability" min="0" max="1" step="0.1" value="0.5">
+                                        <div class="slider-track">
+                                            <div class="slider-fill" id="stability-fill"></div>
+                                        </div>
+                                        <span class="slider-value" id="stability-value">50%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="control-row">
+                                <div class="control-group">
+                                    <label for="similarity">
+                                        <span class="control-icon">👥</span>
+                                        Similarity
+                                    </label>
+                                    <div class="slider-container">
+                                        <input type="range" id="similarity" min="0" max="1" step="0.1" value="0.8">
+                                        <div class="slider-track">
+                                            <div class="slider-fill" id="similarity-fill"></div>
+                                        </div>
+                                        <span class="slider-value" id="similarity-value">80%</span>
+                                    </div>
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="style">
+                                        <span class="control-icon">🎭</span>
+                                        Style Exaggeration
+                                    </label>
+                                    <div class="slider-container">
+                                        <input type="range" id="style" min="0" max="1" step="0.1" value="0">
+                                        <div class="slider-track">
+                                            <div class="slider-fill" id="style-fill"></div>
+                                        </div>
+                                        <span class="slider-value" id="style-value">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="effects-section">
+                            <h4>Audio Effects</h4>
+                            <div class="effects-grid">
+                                <div class="effect-item">
+                                    <label class="effect-label">
+                                        <input type="checkbox" id="reverb">
+                                        <span class="checkmark"></span>
+                                        Reverb
+                                    </label>
+                                </div>
+                                <div class="effect-item">
+                                    <label class="effect-label">
+                                        <input type="checkbox" id="echo">
+                                        <span class="checkmark"></span>
+                                        Echo
+                                    </label>
+                                </div>
+                                <div class="effect-item">
+                                    <label class="effect-label">
+                                        <input type="checkbox" id="chorus">
+                                        <span class="checkmark"></span>
+                                        Chorus
+                                    </label>
+                                </div>
+                                <div class="effect-item">
+                                    <label class="effect-label">
+                                        <input type="checkbox" id="distortion">
+                                        <span class="checkmark"></span>
+                                        Distortion
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="language-section">
+                            <h4>Language & Accent</h4>
+                            <div class="language-selector">
+                                <select id="language-select">
+                                    <option value="en-US">English (US)</option>
+                                    <option value="en-GB">English (UK)</option>
+                                    <option value="es-ES">Spanish (Spain)</option>
+                                    <option value="fr-FR">French</option>
+                                    <option value="de-DE">German</option>
+                                    <option value="it-IT">Italian</option>
+                                    <option value="pt-BR">Portuguese (Brazil)</option>
+                                    <option value="ja-JP">Japanese</option>
+                                    <option value="ko-KR">Korean</option>
+                                    <option value="zh-CN">Chinese (Mandarin)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Batch Tab -->
+                    <div class="tts-content" data-tab="batch">
+                        <div class="batch-header">
+                            <h3>Batch Processing</h3>
+                            <div class="batch-info">
+                                <span class="batch-count">0 files selected</span>
+                            </div>
+                        </div>
+
+                        <div class="batch-upload">
+                            <div class="upload-zone" id="batch-upload-zone">
+                                <div class="upload-icon">📄</div>
+                                <div class="upload-text">
+                                    <strong>Drop text files here</strong><br>
+                                    or <button class="upload-link" id="batch-upload-btn">browse files</button>
+                                </div>
+                                <div class="upload-formats">
+                                    Supports: .txt, .doc, .docx, .pdf
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="batch-queue" id="batch-queue">
+                            <!-- Batch files will be listed here -->
+                        </div>
+
+                        <div class="batch-controls">
+                            <div class="batch-settings">
+                                <div class="setting-item">
+                                    <label class="setting-label">
+                                        <input type="checkbox" id="batch-auto-play" checked>
+                                        <span class="checkmark"></span>
+                                        Auto-play after conversion
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="setting-label">
+                                        <input type="checkbox" id="batch-compress">
+                                        <span class="checkmark"></span>
+                                        Compress output files
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="batch-actions">
+                                <button class="batch-btn" id="process-batch">
+                                    <span class="process-icon">⚡</span>
+                                    Process All
+                                </button>
+                                <button class="batch-btn secondary" id="clear-batch">
+                                    <span class="clear-icon">🗑️</span>
+                                    Clear Queue
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="batch-progress" id="batch-progress" style="display: none;">
+                            <div class="progress-header">
+                                <span class="progress-text">Processing files...</span>
+                                <span class="progress-percent">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="batch-progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History Tab -->
+                    <div class="tts-content" data-tab="history">
+                        <div class="history-header">
+                            <h3>Speech History</h3>
+                            <div class="history-controls">
+                                <select id="history-filter">
+                                    <option value="all">All</option>
+                                    <option value="today">Today</option>
+                                    <option value="week">This Week</option>
+                                    <option value="month">This Month</option>
+                                </select>
+                                <button class="clear-history-btn" id="clear-history-btn">
+                                    <span class="clear-icon">🗑️</span>
+                                    Clear History
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="history-list" id="history-list">
+                            <!-- History items will be populated here -->
+                        </div>
+
+                        <div class="history-stats">
+                            <div class="stat-item">
+                                <span class="stat-icon">📝</span>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="total-speeches">0</div>
+                                    <div class="stat-label">Total Speeches</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon">⏱️</span>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="total-duration">0m</div>
+                                    <div class="stat-label">Total Duration</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon">📊</span>
+                                <div class="stat-content">
+                                    <div class="stat-number" id="avg-length">0</div>
+                                    <div class="stat-label">Avg. Length</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload Modal -->
+                    <div class="modal" id="upload-modal">
+                        <div class="modal-content upload-modal">
+                            <div class="modal-header">
+                                <h3>Upload Text File</h3>
+                                <button class="close-modal" id="close-upload">✕</button>
+                            </div>
+                            <div class="upload-content">
+                                <div class="file-drop-zone" id="file-drop-zone">
+                                    <div class="drop-icon">📄</div>
+                                    <div class="drop-text">
+                                        <strong>Drop your file here</strong><br>
+                                        or click to browse
+                                    </div>
+                                    <input type="file" id="file-input" accept=".txt,.doc,.docx,.pdf,.rtf" hidden>
+                                </div>
+                                <div class="file-info">
+                                    <p><strong>Supported formats:</strong> TXT, DOC, DOCX, PDF, RTF</p>
+                                    <p><strong>Maximum size:</strong> 10MB</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Modal -->
+                    <div class="modal" id="settings-modal">
+                        <div class="modal-content settings-modal">
+                            <div class="modal-header">
+                                <h3>Settings</h3>
+                                <button class="close-modal" id="close-settings">✕</button>
+                            </div>
+                            <div class="settings-content">
+                                <div class="setting-group">
+                                    <h4>General</h4>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="auto-save" checked>
+                                            <span class="checkmark"></span>
+                                            Auto-save drafts
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="sound-effects" checked>
+                                            <span class="checkmark"></span>
+                                            Sound effects
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="highlight-text">
+                                            <span class="checkmark"></span>
+                                            Highlight text while speaking
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-group">
+                                    <h4>Audio</h4>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="auto-play" checked>
+                                            <span class="checkmark"></span>
+                                            Auto-play after conversion
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="background-play">
+                                            <span class="checkmark"></span>
+                                            Allow background playback
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="output-format">Output Format</label>
+                                        <select id="output-format">
+                                            <option value="mp3">MP3</option>
+                                            <option value="wav">WAV</option>
+                                            <option value="ogg">OGG</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="setting-group">
+                                    <h4>Interface</h4>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="show-waveform" checked>
+                                            <span class="checkmark"></span>
+                                            Show waveform visualization
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="dark-mode">
+                                            <span class="checkmark"></span>
+                                            Dark mode
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="font-size">Font Size</label>
+                                        <select id="font-size">
+                                            <option value="small">Small</option>
+                                            <option value="medium">Medium</option>
+                                            <option value="large">Large</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="setting-actions">
+                                    <button class="save-settings" id="save-settings">Save Settings</button>
+                                    <button class="reset-settings" id="reset-settings">Reset to Default</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Export Modal -->
+                    <div class="modal" id="export-modal">
+                        <div class="modal-content export-modal">
+                            <div class="modal-header">
+                                <h3>Export Audio</h3>
+                                <button class="close-modal" id="close-export">✕</button>
+                            </div>
+                            <div class="export-content">
+                                <div class="export-options">
+                                    <div class="export-option">
+                                        <input type="radio" id="export-current" name="export-type" value="current" checked>
+                                        <label for="export-current">Export Current Speech</label>
+                                    </div>
+                                    <div class="export-option">
+                                        <input type="radio" id="export-batch" name="export-type" value="batch">
+                                        <label for="export-batch">Export Batch Results</label>
+                                    </div>
+                                </div>
+
+                                <div class="export-settings">
+                                    <div class="setting-item">
+                                        <label for="export-filename">Filename:</label>
+                                        <input type="text" id="export-filename" value="speech_output">
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="export-quality">Quality:</label>
+                                        <select id="export-quality">
+                                            <option value="high">High (320kbps)</option>
+                                            <option value="medium">Medium (192kbps)</option>
+                                            <option value="low">Low (128kbps)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="export-actions">
+                                    <button class="export-btn" id="download-export">
+                                        <span class="download-icon">💾</span>
+                                        Download
+                                    </button>
+                                    <button class="export-btn secondary" id="share-export">
+                                        <span class="share-icon">📤</span>
+                                        Share
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Utility Tools Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/tools.js"></script>
+    <script src="../js/tts.js"></script>
+</body>
+</html>

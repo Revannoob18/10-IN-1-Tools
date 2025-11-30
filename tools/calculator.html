@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator - Utility Tools Hub</title>
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        body { background: #0a0a0a !important; transition: none !important; }
+        html { background: #0a0a0a !important; }
+    </style>
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <header class="tool-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="../assets/logo.svg" alt="Utility Tools Hub Logo">
+                    <span>Utility Tools Hub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../main.html">Tools</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tool-main">
+        <div class="container">
+            <div class="tool-content">
+                <h1 class="tool-title">Calculator</h1>
+                <p class="tool-description">Perform basic mathematical operations</p>
+                
+                <div class="calculator">
+                    <!-- Calculator Header -->
+                    <div class="calculator-header">
+                        <div class="mode-selector">
+                            <button class="mode-btn active" data-mode="standard">
+                                <span class="mode-icon">🧮</span>
+                                <span class="mode-text">Standard</span>
+                            </button>
+                            <button class="mode-btn" data-mode="scientific">
+                                <span class="mode-icon">🔬</span>
+                                <span class="mode-text">Scientific</span>
+                            </button>
+                        </div>
+                        <div class="calculator-controls">
+                            <button class="control-btn" data-action="theme" title="Toggle Theme">
+                                <span class="theme-icon">🌙</span>
+                            </button>
+                            <button class="control-btn" data-action="sound" title="Toggle Sound">
+                                <span class="sound-icon">🔊</span>
+                            </button>
+                            <button class="control-btn" data-action="history" title="History">
+                                <span class="history-icon">📋</span>
+                            </button>
+                            <button class="control-btn" data-action="settings" title="Settings">
+                                <span class="settings-icon">⚙️</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar for Complex Calculations -->
+                    <div class="calculation-progress" id="calculation-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <!-- Expression Display -->
+                    <div class="expression-display" id="expression-display">
+                        <div class="expression-content"></div>
+                        <div class="expression-actions">
+                            <button class="expression-copy" title="Copy Expression">📋</button>
+                            <button class="expression-clear" title="Clear Expression">❌</button>
+                        </div>
+                    </div>
+
+                    <!-- Main Display -->
+                    <div class="display">
+                        <input type="text" id="display" value="0" readonly placeholder="0">
+                        <div class="display-actions">
+                            <button class="copy-btn" id="copy-btn" title="Copy Result">
+                                <span class="copy-icon">📋</span>
+                            </button>
+                            <button class="speak-btn" id="speak-btn" title="Speak Result">
+                                <span class="speak-icon">🔊</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Memory Display -->
+                    <div class="memory-display" id="memory-display">
+                        <div class="memory-indicator"></div>
+                        <div class="memory-value"></div>
+                    </div>
+
+                    <!-- Standard Mode Buttons -->
+                    <div class="buttons" id="standard-buttons">
+                        <!-- Row 1: Memory functions -->
+                        <button class="btn memory" data-value="MC">MC</button>
+                        <button class="btn memory" data-value="MR">MR</button>
+                        <button class="btn memory" data-value="MS">MS</button>
+                        <button class="btn memory" data-value="M+">M+</button>
+
+                        <!-- Row 2: Clear functions -->
+                        <button class="btn clear" data-value="C">C</button>
+                        <button class="btn clear" data-value="CE">CE</button>
+                        <button class="btn backspace" data-value="⌫">⌫</button>
+                        <button class="btn operator" data-value="/">÷</button>
+
+                        <!-- Row 3: Numbers 7, 8, 9 -->
+                        <button class="btn number" data-value="7">7</button>
+                        <button class="btn number" data-value="8">8</button>
+                        <button class="btn number" data-value="9">9</button>
+                        <button class="btn operator" data-value="*">×</button>
+
+                        <!-- Row 4: Numbers 4, 5, 6 -->
+                        <button class="btn number" data-value="4">4</button>
+                        <button class="btn number" data-value="5">5</button>
+                        <button class="btn number" data-value="6">6</button>
+                        <button class="btn operator" data-value="-">−</button>
+
+                        <!-- Row 5: Numbers 1, 2, 3 -->
+                        <button class="btn number" data-value="1">1</button>
+                        <button class="btn number" data-value="2">2</button>
+                        <button class="btn number" data-value="3">3</button>
+                        <button class="btn operator" data-value="+">+</button>
+
+                        <!-- Row 6: Zero, decimal, sign toggle, equals -->
+                        <button class="btn number zero" data-value="0">0</button>
+                        <button class="btn decimal" data-value=".">.</button>
+                        <button class="btn function" data-value="±">±</button>
+                        <button class="btn equals" data-value="=">=</button>
+                    </div>
+
+                    <!-- Scientific Mode Buttons -->
+                    <div class="buttons" id="scientific-buttons" style="display: none;">
+                        <!-- Row 1: Memory functions -->
+                        <button class="btn memory" data-value="MC">MC</button>
+                        <button class="btn memory" data-value="MR">MR</button>
+                        <button class="btn memory" data-value="MS">MS</button>
+                        <button class="btn memory" data-value="M+">M+</button>
+
+                        <!-- Row 2: Clear functions -->
+                        <button class="btn clear" data-value="C">C</button>
+                        <button class="btn clear" data-value="CE">CE</button>
+                        <button class="btn backspace" data-value="⌫">⌫</button>
+                        <button class="btn operator" data-value="/">÷</button>
+
+                        <!-- Row 3: Trigonometric functions -->
+                        <button class="btn function" data-value="sin">sin</button>
+                        <button class="btn function" data-value="cos">cos</button>
+                        <button class="btn function" data-value="tan">tan</button>
+                        <button class="btn operator" data-value="^">xʸ</button>
+
+                        <!-- Row 4: Numbers 7, 8, 9 -->
+                        <button class="btn number" data-value="7">7</button>
+                        <button class="btn number" data-value="8">8</button>
+                        <button class="btn number" data-value="9">9</button>
+                        <button class="btn operator" data-value="*">×</button>
+
+                        <!-- Row 5: Inverse trig functions -->
+                        <button class="btn function" data-value="asin">asin</button>
+                        <button class="btn function" data-value="acos">acos</button>
+                        <button class="btn function" data-value="atan">atan</button>
+                        <button class="btn function" data-value="√">√</button>
+
+                        <!-- Row 6: Numbers 4, 5, 6 -->
+                        <button class="btn number" data-value="4">4</button>
+                        <button class="btn number" data-value="5">5</button>
+                        <button class="btn number" data-value="6">6</button>
+                        <button class="btn operator" data-value="-">−</button>
+
+                        <!-- Row 7: Logarithmic functions -->
+                        <button class="btn function" data-value="log">log</button>
+                        <button class="btn function" data-value="ln">ln</button>
+                        <button class="btn function" data-value="exp">eˣ</button>
+                        <button class="btn function" data-value="x²">x²</button>
+
+                        <!-- Row 8: Numbers 1, 2, 3 -->
+                        <button class="btn number" data-value="1">1</button>
+                        <button class="btn number" data-value="2">2</button>
+                        <button class="btn number" data-value="3">3</button>
+                        <button class="btn operator" data-value="+">+</button>
+
+                        <!-- Row 9: Constants and functions -->
+                        <button class="btn constant" data-value="π">π</button>
+                        <button class="btn constant" data-value="e">e</button>
+                        <button class="btn function" data-value="n!">n!</button>
+                        <button class="btn function" data-value="1/x">1/x</button>
+
+                        <!-- Row 10: Zero, decimal, percent, equals -->
+                        <button class="btn number zero" data-value="0">0</button>
+                        <button class="btn decimal" data-value=".">.</button>
+                        <button class="btn function" data-value="%">%</button>
+                        <button class="btn equals" data-value="=">=</button>
+                    </div>
+
+                    <!-- History Panel -->
+                    <div class="calculator-history">
+                        <div class="history-header">
+                            <h3 class="history-title">
+                                <span class="history-icon">📊</span>
+                                Calculation History
+                            </h3>
+                            <div class="history-controls">
+                                <button class="history-export" title="Export History">📤</button>
+                                <button class="history-import" title="Import History">📥</button>
+                                <button class="clear-history" title="Clear History">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="history-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Calculations:</span>
+                                <span class="stat-value" id="total-calculations">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Today:</span>
+                                <span class="stat-value" id="today-calculations">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Accuracy:</span>
+                                <span class="stat-value" id="accuracy-rate">100%</span>
+                            </div>
+                        </div>
+                        <div id="history-list" class="history-list">
+                            <div class="history-empty">
+                                <div class="empty-icon">📝</div>
+                                <div class="empty-text">No calculations yet</div>
+                                <div class="empty-subtext">Start calculating to see your history</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Panel -->
+                    <div class="calculator-settings" id="calculator-settings">
+                        <div class="settings-header">
+                            <h3>Calculator Settings</h3>
+                            <button class="settings-close">✕</button>
+                        </div>
+                        <div class="settings-content">
+                            <div class="setting-group">
+                                <h4>Appearance</h4>
+                                <div class="setting-item">
+                                    <label for="precision">Decimal Precision:</label>
+                                    <input type="range" id="precision" min="2" max="10" value="6">
+                                    <span class="precision-value">6</span>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="font-size">Font Size:</label>
+                                    <input type="range" id="font-size" min="14" max="24" value="18">
+                                    <span class="font-size-value">18px</span>
+                                </div>
+                            </div>
+                            <div class="setting-group">
+                                <h4>Behavior</h4>
+                                <div class="setting-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="auto-save" checked>
+                                        <span class="checkmark"></span>
+                                        Auto-save calculations
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="sound-effects" checked>
+                                        <span class="checkmark"></span>
+                                        Sound effects
+                                    </label>
+                                </div>
+                                <div class="setting-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="vibration" checked>
+                                        <span class="checkmark"></span>
+                                        Haptic feedback
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="setting-group">
+                                <h4>Advanced</h4>
+                                <div class="setting-item">
+                                    <label for="angle-unit">Angle Unit:</label>
+                                    <select id="angle-unit">
+                                        <option value="deg">Degrees</option>
+                                        <option value="rad">Radians</option>
+                                        <option value="grad">Gradians</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label for="number-format">Number Format:</label>
+                                    <select id="number-format">
+                                        <option value="standard">Standard</option>
+                                        <option value="scientific">Scientific</option>
+                                        <option value="engineering">Engineering</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info Panel -->
+                    <div class="calculator-info">
+                        <div class="info-tabs">
+                            <button class="info-tab active" data-tab="shortcuts">
+                                <span class="tab-icon">⌨️</span>
+                                Shortcuts
+                            </button>
+                            <button class="info-tab" data-tab="functions">
+                                <span class="tab-icon">🔧</span>
+                                Functions
+                            </button>
+                            <button class="info-tab" data-tab="tips">
+                                <span class="tab-icon">💡</span>
+                                Tips
+                            </button>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-section active" data-tab="shortcuts">
+                                <h4>Keyboard Shortcuts</h4>
+                                <div class="shortcut-grid">
+                                    <div class="shortcut-group">
+                                        <h5>Basic Operations</h5>
+                                        <div class="shortcut-item">
+                                            <kbd>0-9</kbd> <span>Numbers</span>
+                                        </div>
+                                        <div class="shortcut-item">
+                                            <kbd>+ - * /</kbd> <span>Operators</span>
+                                        </div>
+                                        <div class="shortcut-item">
+                                            <kbd>Enter</kbd> <span>Calculate</span>
+                                        </div>
+                                        <div class="shortcut-item">
+                                            <kbd>.</kbd> <span>Decimal</span>
+                                        </div>
+                                    </div>
+                                    <div class="shortcut-group">
+                                        <h5>Controls</h5>
+                                        <div class="shortcut-item">
+                                            <kbd>Esc</kbd> <span>Clear All</span>
+                                        </div>
+                                        <div class="shortcut-item">
+                                            <kbd>⌫</kbd> <span>Backspace</span>
+                                        </div>
+                                        <div class="shortcut-item">
+                                            <kbd>Ctrl+Z</kbd> <span>Undo</span>
+                                        </div>
+                                        <div class="shortcut-item">
+                                            <kbd>Ctrl+Y</kbd> <span>Redo</span>
+                                        </div>
+                                    </div>
+                                    <div class="shortcut-group">
+                                        <h5>Memory</h5>
+                                        <div class="shortcut-item">
+                                            <kbd>Ctrl+M</kbd> <span>Memory Recall</span>
+                                        </div>
+                                        <div class="shortcut-item">
+                                            <kbd>Ctrl+Shift+M</kbd> <span>Memory Store</span>
+                                        </div>
+                                        <div class="shortcut-item">
+                                            <kbd>Ctrl+Alt+M</kbd> <span>Memory Clear</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section" data-tab="functions">
+                                <h4>Scientific Functions</h4>
+                                <div class="function-grid">
+                                    <div class="function-category">
+                                        <h5>Trigonometric</h5>
+                                        <div class="function-list">
+                                            <span class="function-item">sin, cos, tan</span>
+                                            <span class="function-item">asin, acos, atan</span>
+                                            <span class="function-item">sinh, cosh, tanh</span>
+                                        </div>
+                                    </div>
+                                    <div class="function-category">
+                                        <h5>Logarithmic</h5>
+                                        <div class="function-list">
+                                            <span class="function-item">log (base 10)</span>
+                                            <span class="function-item">ln (natural log)</span>
+                                            <span class="function-item">exp (e^x)</span>
+                                        </div>
+                                    </div>
+                                    <div class="function-category">
+                                        <h5>Power & Root</h5>
+                                        <div class="function-list">
+                                            <span class="function-item">x² (square)</span>
+                                            <span class="function-item">√ (square root)</span>
+                                            <span class="function-item">xʸ (power)</span>
+                                        </div>
+                                    </div>
+                                    <div class="function-category">
+                                        <h5>Constants</h5>
+                                        <div class="function-list">
+                                            <span class="function-item">π (pi)</span>
+                                            <span class="function-item">e (Euler's number)</span>
+                                            <span class="function-item">φ (golden ratio)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info-section" data-tab="tips">
+                                <h4>Pro Tips</h4>
+                                <div class="tips-list">
+                                    <div class="tip-item">
+                                        <div class="tip-icon">🎯</div>
+                                        <div class="tip-content">
+                                            <h5>Chain Calculations</h5>
+                                            <p>Use the result of one calculation as input for the next by clicking on history items.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tip-item">
+                                        <div class="tip-icon">⚡</div>
+                                        <div class="tip-content">
+                                            <h5>Quick Operations</h5>
+                                            <p>Double-click numbers to apply common operations like square or square root.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tip-item">
+                                        <div class="tip-icon">💾</div>
+                                        <div class="tip-content">
+                                            <h5>Auto-Save</h5>
+                                            <p>Your calculations are automatically saved and restored when you return.</p>
+                                        </div>
+                                    </div>
+                                    <div class="tip-item">
+                                        <div class="tip-icon">🎵</div>
+                                        <div class="tip-content">
+                                            <h5>Sound Feedback</h5>
+                                            <p>Enable sound effects for satisfying audio feedback on button presses.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Utility Tools Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/tools.js"></script>
+    <script src="../js/calculator.js"></script>
+</body>
+</html>

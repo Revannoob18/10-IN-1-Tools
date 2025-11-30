@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter - Utility Tools Hub</title>
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        body { background: #0a0a0a !important; transition: none !important; }
+        html { background: #0a0a0a !important; }
+    </style>
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+</head>
+<body>
+    <header class="tool-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="../assets/logo.svg" alt="Utility Tools Hub Logo">
+                    <span>Utility Tools Hub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../main.html">Tools</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tool-main">
+        <div class="container">
+            <div class="tool-content">
+                <h1 class="tool-title">Currency Converter</h1>
+                <p class="tool-description">Convert between different currencies with real-time rates</p>
+                
+                <div class="currency-converter">
+                    <!-- Converter Header -->
+                    <div class="converter-header">
+                        <div class="converter-tabs">
+                            <button class="tab-btn active" data-tab="converter">
+                                <span class="tab-icon">💱</span>
+                                <span class="tab-text">Converter</span>
+                            </button>
+                            <button class="tab-btn" data-tab="rates">
+                                <span class="tab-icon">📊</span>
+                                <span class="tab-text">Live Rates</span>
+                            </button>
+                            <button class="tab-btn" data-tab="favorites">
+                                <span class="tab-icon">⭐</span>
+                                <span class="tab-text">Favorites</span>
+                            </button>
+                        </div>
+                        <div class="converter-controls">
+                            <button class="control-btn" id="refresh-rates" title="Refresh Rates">
+                                <span class="refresh-icon">🔄</span>
+                            </button>
+                            <button class="control-btn" id="settings-btn" title="Settings">
+                                <span class="settings-icon">⚙️</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Status Bar -->
+                    <div class="status-bar">
+                        <div class="status-item">
+                            <span class="status-icon">📡</span>
+                            <span class="status-text" id="connection-status">Connecting...</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-icon">🕒</span>
+                            <span class="status-text" id="last-update">Last update: --</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-icon">📈</span>
+                            <span class="status-text" id="rate-trend">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Converter Tab -->
+                    <div class="converter-content active" data-tab="converter">
+                        <div class="converter-form">
+                            <div class="amount-section">
+                                <div class="input-group">
+                                    <label for="amount">
+                                        <span class="label-icon">💰</span>
+                                        Amount
+                                    </label>
+                                    <div class="amount-input-container">
+                                        <input type="number" id="amount" placeholder="Enter amount" step="0.01" min="0">
+                                        <button class="clear-amount" id="clear-amount" title="Clear">✕</button>
+                                    </div>
+                                </div>
+                                <div class="quick-amounts">
+                                    <button class="quick-btn" data-amount="1">1</button>
+                                    <button class="quick-btn" data-amount="10">10</button>
+                                    <button class="quick-btn" data-amount="100">100</button>
+                                    <button class="quick-btn" data-amount="1000">1K</button>
+                                </div>
+                            </div>
+
+                            <div class="currency-section">
+                                <div class="input-group">
+                                    <label for="from-currency">
+                                        <span class="label-icon">📤</span>
+                                        From Currency
+                                    </label>
+                                    <div class="currency-selector">
+                                        <select id="from-currency">
+                                            <option value="USD">🇺🇸 USD - US Dollar</option>
+                                            <option value="EUR">🇪🇺 EUR - Euro</option>
+                                            <option value="GBP">🇬🇧 GBP - British Pound</option>
+                                            <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                                            <option value="IDR">🇮🇩 IDR - Indonesian Rupiah</option>
+                                            <option value="SGD">🇸🇬 SGD - Singapore Dollar</option>
+                                            <option value="MYR">🇲🇾 MYR - Malaysian Ringgit</option>
+                                            <option value="THB">🇹🇭 THB - Thai Baht</option>
+                                            <option value="KRW">🇰🇷 KRW - South Korean Won</option>
+                                            <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+                                        </select>
+                                        <button class="favorite-btn" id="from-favorite" title="Add to Favorites">
+                                            <span class="favorite-icon">☆</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="swap-container">
+                                    <button class="swap-btn" id="swap-btn">
+                                        <span class="swap-icon">⇅</span>
+                                    </button>
+                                    <div class="swap-info">
+                                        <span class="rate-info" id="swap-rate">1 USD = 0.85 EUR</span>
+                                        <span class="rate-change" id="rate-change">+0.12%</span>
+                                    </div>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="to-currency">
+                                        <span class="label-icon">📥</span>
+                                        To Currency
+                                    </label>
+                                    <div class="currency-selector">
+                                        <select id="to-currency">
+                                            <option value="EUR">🇪🇺 EUR - Euro</option>
+                                            <option value="USD">🇺🇸 USD - US Dollar</option>
+                                            <option value="GBP">🇬🇧 GBP - British Pound</option>
+                                            <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                                            <option value="IDR">🇮🇩 IDR - Indonesian Rupiah</option>
+                                            <option value="SGD">🇸🇬 SGD - Singapore Dollar</option>
+                                            <option value="MYR">🇲🇾 MYR - Malaysian Ringgit</option>
+                                            <option value="THB">🇹🇭 THB - Thai Baht</option>
+                                            <option value="KRW">🇰🇷 KRW - South Korean Won</option>
+                                            <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+                                        </select>
+                                        <button class="favorite-btn" id="to-favorite" title="Add to Favorites">
+                                            <span class="favorite-icon">☆</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="convert-btn" id="convert-btn">
+                                    <span class="convert-icon">🔄</span>
+                                    <span class="convert-text">Convert</span>
+                                </button>
+                                <button class="calculator-btn" id="calculator-btn">
+                                    <span class="calc-icon">🧮</span>
+                                    <span class="calc-text">Calculator</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Results Section -->
+                        <div class="results-section">
+                            <div class="main-result" id="main-result">
+                                <div class="result-card">
+                                    <div class="result-amount">
+                                        <span class="amount-value">--</span>
+                                        <span class="amount-currency">--</span>
+                                    </div>
+                                    <div class="result-details">
+                                        <span class="result-rate">Rate: --</span>
+                                        <span class="result-inverse">Inverse: --</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="additional-results" id="additional-results">
+                                <h4>Convert to Popular Currencies</h4>
+                                <div class="popular-results" id="popular-results">
+                                    <!-- Popular conversions will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Rates Tab -->
+                    <div class="converter-content" data-tab="rates">
+                        <div class="rates-header">
+                            <h3>Live Exchange Rates</h3>
+                            <div class="rates-controls">
+                                <select id="base-currency">
+                                    <option value="USD">Base: USD</option>
+                                    <option value="EUR">Base: EUR</option>
+                                    <option value="GBP">Base: GBP</option>
+                                    <option value="JPY">Base: JPY</option>
+                                    <option value="IDR">Base: IDR</option>
+                                </select>
+                                <button class="sort-btn" id="sort-rates" data-sort="name">
+                                    <span class="sort-icon">🔤</span>
+                                    <span class="sort-text">Sort</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="rates-list" id="rates-list">
+                            <!-- Live rates will be populated here -->
+                        </div>
+
+                        <div class="rates-chart" id="rates-chart">
+                            <h4>Rate Trends (7 Days)</h4>
+                            <canvas id="trend-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Favorites Tab -->
+                    <div class="converter-content" data-tab="favorites">
+                        <div class="favorites-header">
+                            <h3>Favorite Conversions</h3>
+                            <button class="add-favorite-btn" id="add-favorite-btn">
+                                <span class="add-icon">+</span>
+                                Add Favorite
+                            </button>
+                        </div>
+
+                        <div class="favorites-list" id="favorites-list">
+                            <!-- Favorite conversions will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Calculator Modal -->
+                    <div class="modal" id="calculator-modal">
+                        <div class="modal-content calculator-modal">
+                            <div class="modal-header">
+                                <h3>Currency Calculator</h3>
+                                <button class="close-modal" id="close-calculator">✕</button>
+                            </div>
+                            <div class="calculator-content">
+                                <div class="calc-inputs">
+                                    <div class="calc-row">
+                                        <input type="number" id="calc-amount" placeholder="Amount" step="0.01">
+                                        <select id="calc-from">
+                                            <option value="USD">USD</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="IDR">IDR</option>
+                                        </select>
+                                    </div>
+                                    <div class="calc-row">
+                                        <span class="calc-operator">=</span>
+                                        <input type="number" id="calc-result" readonly>
+                                        <select id="calc-to">
+                                            <option value="EUR">EUR</option>
+                                            <option value="USD">USD</option>
+                                            <option value="IDR">IDR</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="calc-buttons">
+                                    <button class="calc-btn" data-value="7">7</button>
+                                    <button class="calc-btn" data-value="8">8</button>
+                                    <button class="calc-btn" data-value="9">9</button>
+                                    <button class="calc-btn calc-clear" data-action="clear">C</button>
+                                    <button class="calc-btn" data-value="4">4</button>
+                                    <button class="calc-btn" data-value="5">5</button>
+                                    <button class="calc-btn" data-value="6">6</button>
+                                    <button class="calc-btn" data-value="+">+</button>
+                                    <button class="calc-btn" data-value="1">1</button>
+                                    <button class="calc-btn" data-value="2">2</button>
+                                    <button class="calc-btn" data-value="3">3</button>
+                                    <button class="calc-btn" data-value="-">-</button>
+                                    <button class="calc-btn calc-zero" data-value="0">0</button>
+                                    <button class="calc-btn" data-value=".">.</button>
+                                    <button class="calc-btn calc-equals" data-action="calculate">=</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Modal -->
+                    <div class="modal" id="settings-modal">
+                        <div class="modal-content settings-modal">
+                            <div class="modal-header">
+                                <h3>Settings</h3>
+                                <button class="close-modal" id="close-settings">✕</button>
+                            </div>
+                            <div class="settings-content">
+                                <div class="setting-group">
+                                    <h4>General</h4>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="auto-refresh" checked>
+                                            <span class="checkmark"></span>
+                                            Auto-refresh rates (every 5 min)
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="sound-effects" checked>
+                                            <span class="checkmark"></span>
+                                            Sound effects
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="offline-mode">
+                                            <span class="checkmark"></span>
+                                            Offline mode
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-group">
+                                    <h4>Display</h4>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="show-flags" checked>
+                                            <span class="checkmark"></span>
+                                            Show country flags
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="show-symbols" checked>
+                                            <span class="checkmark"></span>
+                                            Show currency symbols
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="decimal-places" checked>
+                                            <span class="checkmark"></span>
+                                            Show 4 decimal places
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-group">
+                                    <h4>Alerts</h4>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="rate-alerts">
+                                            <span class="checkmark"></span>
+                                            Rate change alerts
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="alert-threshold">Alert threshold (%)</label>
+                                        <input type="number" id="alert-threshold" value="1" min="0.1" max="10" step="0.1">
+                                    </div>
+                                </div>
+
+                                <div class="setting-actions">
+                                    <button class="save-settings" id="save-settings">Save Settings</button>
+                                    <button class="reset-settings" id="reset-settings">Reset to Default</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History Panel -->
+                    <div class="history-panel" id="history-panel">
+                        <div class="history-header">
+                            <h4>Conversion History</h4>
+                            <button class="clear-history" id="clear-history">Clear</button>
+                        </div>
+                        <div class="history-list" id="history-list">
+                            <!-- History items will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Utility Tools Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/tools.js"></script>
+    <script src="../js/currency.js"></script>
+</body>
+</html>
