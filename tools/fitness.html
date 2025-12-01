@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker - Utility Tools Hub</title>
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background: #0a0a0a !important; transition: none !important; }
+        html { background: #0a0a0a !important; }
+    </style>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="../assets/logo.svg" alt="Utility Tools Hub Logo">
+                    <span>Utility Tools Hub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../main.html">Tools</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tool-main">
+        <div class="tool-container">
+            <div class="tool-header">
+                <h1 class="tool-title">💪 Fitness Tracker</h1>
+                <p class="tool-subtitle">Track your workouts, monitor calories, and achieve your fitness goals</p>
+            </div>
+
+            <div class="fitness-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="log">Log Workout</button>
+                    <button class="tab-btn" data-tab="calories">Calories</button>
+                    <button class="tab-btn" data-tab="goals">Goals</button>
+                    <button class="tab-btn" data-tab="progress">Progress</button>
+                    <button class="tab-btn" data-tab="history">History</button>
+                </div>
+
+                <div class="tabs-content">
+                    <!-- Log Workout Tab -->
+                    <div id="log-content" class="tab-content active">
+                        <div class="fitness-log-section">
+                            <div class="log-form">
+                                <h3>Log Your Workout</h3>
+                                <div class="form-group">
+                                    <label for="workout-date">Date</label>
+                                    <input type="date" id="workout-date" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="workout-type">Workout Type</label>
+                                    <select id="workout-type" class="form-input">
+                                        <option value="cardio">Cardio</option>
+                                        <option value="strength">Strength Training</option>
+                                        <option value="yoga">Yoga</option>
+                                        <option value="pilates">Pilates</option>
+                                        <option value="sports">Sports</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="exercise-name">Exercise</label>
+                                    <input type="text" id="exercise-name" class="form-input" placeholder="e.g., Push-ups, Running, Squats">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="duration">Duration (minutes)</label>
+                                        <input type="number" id="duration" class="form-input" min="1" placeholder="30">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="calories-burned">Calories Burned</label>
+                                        <input type="number" id="calories-burned" class="form-input" min="0" placeholder="200">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="notes">Notes</label>
+                                    <textarea id="notes" class="form-input" rows="3" placeholder="How did it feel? Any observations?"></textarea>
+                                </div>
+                                <button id="log-workout-btn" class="primary-btn">Log Workout</button>
+                            </div>
+
+                            <div class="quick-log">
+                                <h3>Quick Actions</h3>
+                                <div class="quick-buttons">
+                                    <button class="quick-btn" data-exercise="Running" data-calories="300" data-duration="30">
+                                        🏃 Running (30min)
+                                    </button>
+                                    <button class="quick-btn" data-exercise="Push-ups" data-calories="100" data-duration="15">
+                                        💪 Push-ups (15min)
+                                    </button>
+                                    <button class="quick-btn" data-exercise="Yoga" data-calories="150" data-duration="45">
+                                        🧘 Yoga (45min)
+                                    </button>
+                                    <button class="quick-btn" data-exercise="Cycling" data-calories="250" data-duration="30">
+                                        🚴 Cycling (30min)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calories Tab -->
+                    <div id="calories-content" class="tab-content">
+                        <div class="calories-section">
+                            <div class="calories-input">
+                                <h3>Track Calories</h3>
+                                <div class="form-group">
+                                    <label for="food-name">Food Item</label>
+                                    <input type="text" id="food-name" class="form-input" placeholder="e.g., Apple, Chicken Breast">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="calories-intake">Calories</label>
+                                        <input type="number" id="calories-intake" class="form-input" min="0" placeholder="100">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="meal-type">Meal Type</label>
+                                        <select id="meal-type" class="form-input">
+                                            <option value="breakfast">Breakfast</option>
+                                            <option value="lunch">Lunch</option>
+                                            <option value="dinner">Dinner</option>
+                                            <option value="snack">Snack</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button id="log-calories-btn" class="primary-btn">Log Calories</button>
+                            </div>
+
+                            <div class="daily-summary">
+                                <h3>Today's Summary</h3>
+                                <div class="summary-cards">
+                                    <div class="summary-card">
+                                        <div class="summary-icon">🔥</div>
+                                        <div class="summary-content">
+                                            <div class="summary-value" id="burned-today">0</div>
+                                            <div class="summary-label">Calories Burned</div>
+                                        </div>
+                                    </div>
+                                    <div class="summary-card">
+                                        <div class="summary-icon">🍎</div>
+                                        <div class="summary-content">
+                                            <div class="summary-value" id="consumed-today">0</div>
+                                            <div class="summary-label">Calories Consumed</div>
+                                        </div>
+                                    </div>
+                                    <div class="summary-card">
+                                        <div class="summary-icon">⚖️</div>
+                                        <div class="summary-content">
+                                            <div class="summary-value" id="net-calories">0</div>
+                                            <div class="summary-label">Net Calories</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Goals Tab -->
+                    <div id="goals-content" class="tab-content">
+                        <div class="goals-section">
+                            <h3>Set Your Fitness Goals</h3>
+                            <div class="goals-form">
+                                <div class="form-group">
+                                    <label for="weekly-workouts">Weekly Workout Goal</label>
+                                    <input type="number" id="weekly-workouts" class="form-input" min="1" max="7" placeholder="5">
+                                    <small>sessions per week</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="daily-calories">Daily Calorie Goal</label>
+                                    <input type="number" id="daily-calories" class="form-input" min="1000" placeholder="2000">
+                                    <small>calories to burn per day</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="target-weight">Target Weight (kg)</label>
+                                    <input type="number" id="target-weight" class="form-input" step="0.1" placeholder="70.5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="goal-deadline">Goal Deadline</label>
+                                    <input type="date" id="goal-deadline" class="form-input">
+                                </div>
+                                <button id="save-goals-btn" class="primary-btn">Save Goals</button>
+                            </div>
+
+                            <div class="current-goals">
+                                <h3>Current Goals</h3>
+                                <div id="goals-display" class="goals-display">
+                                    <p class="no-goals">No goals set yet. Set your first goal above!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Tab -->
+                    <div id="progress-content" class="tab-content">
+                        <div class="progress-section">
+                            <h3>Your Progress</h3>
+                            <div class="progress-charts">
+                                <div class="chart-container">
+                                    <h4>Weekly Workout Progress</h4>
+                                    <canvas id="workout-chart"></canvas>
+                                </div>
+                                <div class="chart-container">
+                                    <h4>Monthly Calorie Burn</h4>
+                                    <canvas id="calories-chart"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="progress-stats">
+                                <h4>This Week's Stats</h4>
+                                <div class="stats-grid">
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="week-workouts">0</div>
+                                        <div class="stat-label">Workouts</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="week-calories">0</div>
+                                        <div class="stat-label">Calories Burned</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="week-avg">0</div>
+                                        <div class="stat-label">Avg per Day</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value" id="week-streak">0</div>
+                                        <div class="stat-label">Day Streak</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History Tab -->
+                    <div id="history-content" class="tab-content">
+                        <div class="history-section">
+                            <h3>Workout History</h3>
+                            <div class="history-filters">
+                                <select id="history-filter" class="form-input">
+                                    <option value="all">All Activities</option>
+                                    <option value="workouts">Workouts Only</option>
+                                    <option value="calories">Calories Only</option>
+                                </select>
+                                <input type="date" id="history-date" class="form-input">
+                                <button id="filter-history-btn" class="secondary-btn">Filter</button>
+                            </div>
+
+                            <div class="history-list" id="history-list">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📊</div>
+                                    <div class="empty-text">No fitness data yet</div>
+                                    <div class="empty-subtext">Start logging your workouts and meals!</div>
+                                </div>
+                            </div>
+
+                            <div class="history-actions">
+                                <button id="export-history-btn" class="secondary-btn">Export Data</button>
+                                <button id="clear-history-btn" class="danger-btn">Clear History</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Utility Tools Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/fitness.js"></script>
+</body>
+</html>

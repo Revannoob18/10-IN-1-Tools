@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Speech-to-Text - Utility Tools Hub</title>
+    <title>Weather Tracker - Utility Tools Hub</title>
     <link rel="stylesheet" href="../css/tools.css">
     <link rel="stylesheet" href="../css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body { background: #0a0a0a !important; transition: none !important; }
         html { background: #0a0a0a !important; }
@@ -31,297 +32,272 @@
     <main class="tool-main">
         <div class="container">
             <div class="tool-content">
-                <h1 class="tool-title">Speech-to-Text</h1>
-                <p class="tool-description">Advanced speech recognition with premium features</p>
+                <h1 class="tool-title">Weather Tracker</h1>
+                <p class="tool-description">Track weather conditions and forecasts using Meteo API</p>
 
-                <div class="stt-tool">
+                <div class="weather-tool">
                     <!-- Status Bar -->
                     <div class="status-bar">
                         <div class="status-item">
-                            <span class="status-icon">🎤</span>
-                            <span class="status-text">Ready</span>
+                            <span class="status-icon">🌤️</span>
+                            <span class="status-text" id="current-location">Location: --</span>
                         </div>
                         <div class="status-item">
-                            <span class="status-icon">📝</span>
-                            <span class="status-text">0 words</span>
+                            <span class="status-icon">🌡️</span>
+                            <span class="status-text" id="current-temp">--°C</span>
                         </div>
                         <div class="status-item">
-                            <span class="status-icon">⏱️</span>
-                            <span class="status-text">00:00</span>
+                            <span class="status-icon">📊</span>
+                            <span class="status-text" id="last-updated">Last updated: --</span>
                         </div>
                     </div>
 
                     <!-- Tab Navigation -->
-                    <div class="stt-tabs">
-                        <button class="tab-btn active" data-tab="basic">
-                            <span>📝</span> Basic
+                    <div class="weather-tabs">
+                        <button class="tab-btn active" data-tab="current">
+                            <span>🌤️</span> Current Weather
                         </button>
-                        <button class="tab-btn" data-tab="advanced">
-                            <span>⚙️</span> Advanced
-                        </button>
-                        <button class="tab-btn" data-tab="batch">
-                            <span>📁</span> Batch
+                        <button class="tab-btn" data-tab="forecast">
+                            <span>📅</span> Forecast
                         </button>
                         <button class="tab-btn" data-tab="history">
                             <span>📚</span> History
                         </button>
+                        <button class="tab-btn" data-tab="alerts">
+                            <span>⚠️</span> Alerts
+                        </button>
                     </div>
 
-                    <!-- Tab Content -->
-                    <div id="basic-tab" class="stt-content active">
-                        <!-- Recording Section -->
-                        <div class="recording-section">
-                            <div class="recording-controls">
-                                <button id="record-btn" class="record-btn start">
-                                    <span>🎤</span>
-                                    Start Recording
-                                </button>
-                                <button id="pause-btn" class="record-btn pause" disabled>
-                                    <span>⏸️</span>
-                                    Pause
-                                </button>
-                                <button id="resume-btn" class="record-btn resume" disabled>
-                                    <span>▶️</span>
-                                    Resume
-                                </button>
-                                <button id="stop-btn" class="record-btn stop" disabled>
-                                    <span>⏹️</span>
-                                    Stop
-                                </button>
+                    <!-- Current Weather Tab -->
+                    <div class="weather-content active" data-tab="current">
+                        <div class="location-section">
+                            <div class="location-input">
+                                <h3>Enter Location</h3>
+                                <div class="location-controls">
+                                    <input type="text" id="location-input" placeholder="Enter city name or coordinates (lat,lng)" autocomplete="off">
+                                    <button class="location-btn" id="search-btn">
+                                        <span>🔍</span> Search
+                                    </button>
+                                    <button class="location-btn" id="current-location-btn">
+                                        <span>📍</span> Use Current Location
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="current-weather-display" id="current-weather-display" style="display: none;">
+                            <div class="weather-main">
+                                <div class="weather-icon-large" id="weather-icon-large">
+                                    <span class="weather-emoji">🌤️</span>
+                                </div>
+                                <div class="weather-info">
+                                    <div class="temperature" id="temperature">--°C</div>
+                                    <div class="weather-description" id="weather-description">--</div>
+                                    <div class="location-name" id="location-name">--</div>
+                                </div>
                             </div>
 
-                            <!-- Waveform Visualization -->
-                            <div class="waveform-container">
-                                <canvas id="waveform-canvas"></canvas>
-                                <div class="waveform-overlay">
-                                    <div class="recording-indicator">
-                                        <div class="indicator-pulse"></div>
-                                        <span>Recording...</span>
+                            <div class="weather-details">
+                                <div class="detail-grid">
+                                    <div class="detail-item">
+                                        <span class="detail-icon">🌡️</span>
+                                        <div class="detail-content">
+                                            <div class="detail-value" id="feels-like">--°C</div>
+                                            <div class="detail-label">Feels like</div>
+                                        </div>
                                     </div>
-                                    <div class="time-display" id="time-display">00:00</div>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">💧</span>
+                                        <div class="detail-content">
+                                            <div class="detail-value" id="humidity">--%</div>
+                                            <div class="detail-label">Humidity</div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">💨</span>
+                                        <div class="detail-content">
+                                            <div class="detail-value" id="wind-speed">-- km/h</div>
+                                            <div class="detail-label">Wind Speed</div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">🧭</span>
+                                        <div class="detail-content">
+                                            <div class="detail-value" id="wind-direction">--</div>
+                                            <div class="detail-label">Wind Direction</div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">👁️</span>
+                                        <div class="detail-content">
+                                            <div class="detail-value" id="visibility">-- km</div>
+                                            <div class="detail-label">Visibility</div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">🌅</span>
+                                        <div class="detail-content">
+                                            <div class="detail-value" id="uv-index">--</div>
+                                            <div class="detail-label">UV Index</div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">🌧️</span>
+                                        <div class="detail-content">
+                                            <div class="detail-value" id="precipitation">-- mm</div>
+                                            <div class="detail-label">Precipitation</div>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-icon">⏰</span>
+                                        <div class="detail-content">
+                                            <div class="detail-value" id="pressure">-- hPa</div>
+                                            <div class="detail-label">Pressure</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="weather-sun-times">
+                                <div class="sun-time-item">
+                                    <span class="sun-icon">🌅</span>
+                                    <div class="sun-info">
+                                        <div class="sun-label">Sunrise</div>
+                                        <div class="sun-time" id="sunrise">--:--</div>
+                                    </div>
+                                </div>
+                                <div class="sun-time-item">
+                                    <span class="sun-icon">🌇</span>
+                                    <div class="sun-info">
+                                        <div class="sun-label">Sunset</div>
+                                        <div class="sun-time" id="sunset">--:--</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Output Section -->
-                        <div class="output-section">
-                            <div class="output-header">
-                                <h3>Transcribed Text</h3>
-                                <div class="output-actions">
-                                    <button class="action-btn" id="copy-btn" title="Copy to clipboard">
-                                        <span>📋</span>
-                                    </button>
-                                    <button class="action-btn" id="download-btn" title="Download as text file">
-                                        <span>💾</span>
-                                    </button>
-                                    <button class="action-btn" id="clear-btn" title="Clear text">
-                                        <span>🗑️</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="output-container">
-                                <textarea id="output-textarea" placeholder="Transcribed text will appear here..." readonly></textarea>
-                                <div class="text-overlay"></div>
-                            </div>
-                            <div class="output-footer">
-                                <span id="word-count">Words: 0</span>
-                                <span id="confidence-display">Confidence: --</span>
-                            </div>
+                        <div class="weather-loading" id="weather-loading" style="display: none;">
+                            <div class="loading-spinner"></div>
+                            <span>Loading weather data...</span>
+                        </div>
+
+                        <div class="weather-error" id="weather-error" style="display: none;">
+                            <div class="error-icon">⚠️</div>
+                            <div class="error-message" id="error-message">Unable to load weather data</div>
+                            <button class="retry-btn" id="retry-btn">Try Again</button>
                         </div>
                     </div>
 
-                    <div id="advanced-tab" class="stt-content">
-                        <!-- Language Selection -->
-                        <div class="language-section">
-                            <h3>Language Settings</h3>
-                            <div class="language-selector">
-                                <label for="language-select">Recognition Language:</label>
-                                <select id="language-select">
-                                    <option value="en-US">English (US)</option>
-                                    <option value="en-GB">English (UK)</option>
-                                    <option value="es-ES">Spanish</option>
-                                    <option value="fr-FR">French</option>
-                                    <option value="de-DE">German</option>
-                                    <option value="it-IT">Italian</option>
-                                    <option value="pt-BR">Portuguese (Brazil)</option>
-                                    <option value="ja-JP">Japanese</option>
-                                    <option value="ko-KR">Korean</option>
-                                    <option value="zh-CN">Chinese (Mandarin)</option>
+                    <!-- Forecast Tab -->
+                    <div class="weather-content" data-tab="forecast">
+                        <div class="forecast-header">
+                            <h3>Weather Forecast</h3>
+                            <div class="forecast-controls">
+                                <select id="forecast-period">
+                                    <option value="hourly">Next 24 Hours</option>
+                                    <option value="daily">7 Days</option>
                                 </select>
                             </div>
                         </div>
 
-                        <!-- Advanced Controls -->
-                        <div class="advanced-controls">
-                            <h3>Advanced Options</h3>
-                            <div class="control-grid">
-                                <div class="control-item">
-                                    <label class="control-label">
-                                        <input type="checkbox" id="continuous-mode" checked>
-                                        <span>Continuous Mode</span>
-                                    </label>
-                                    <p class="control-description">Keep listening until manually stopped</p>
-                                </div>
-                                <div class="control-item">
-                                    <label class="control-label">
-                                        <input type="checkbox" id="interim-results" checked>
-                                        <span>Show Interim Results</span>
-                                    </label>
-                                    <p class="control-description">Display partial recognition results</p>
-                                </div>
-                                <div class="control-item">
-                                    <label for="max-alternatives">Max Alternatives:</label>
-                                    <select id="max-alternatives">
-                                        <option value="1">1</option>
-                                        <option value="2">2</option>
-                                        <option value="3" selected>3</option>
-                                        <option value="5">5</option>
-                                        <option value="10">10</option>
-                                    </select>
-                                    <p class="control-description">Number of alternative transcriptions</p>
-                                </div>
-                                <div class="control-item">
-                                    <label class="control-label">
-                                        <input type="checkbox" id="auto-punctuation">
-                                        <span>Auto Punctuation</span>
-                                    </label>
-                                    <p class="control-description">Automatically add punctuation</p>
-                                </div>
-                                <div class="control-item">
-                                    <label class="control-label">
-                                        <input type="checkbox" id="noise-suppression">
-                                        <span>Noise Suppression</span>
-                                    </label>
-                                    <p class="control-description">Filter background noise</p>
-                                </div>
-                            </div>
+                        <div class="forecast-container" id="forecast-container">
+                            <!-- Forecast items will be populated here -->
                         </div>
 
-                        <!-- Voice Activity Detection -->
-                        <div class="vad-section">
-                            <h3>Voice Activity Detection</h3>
-                            <div class="vad-controls">
-                                <div class="control-item">
-                                    <label class="control-label">
-                                        <input type="checkbox" id="vad-enabled">
-                                        <span>Enable VAD</span>
-                                    </label>
-                                    <p class="control-description">Automatically detect when speech starts and stops</p>
-                                </div>
-                                <div class="slider-container">
-                                    <label for="vad-sensitivity">Sensitivity:</label>
-                                    <input type="range" id="vad-sensitivity" min="0" max="100" value="50">
-                                    <div class="slider-value">50</div>
-                                </div>
-                                <div class="slider-container">
-                                    <label for="vad-threshold">Threshold:</label>
-                                    <input type="range" id="vad-threshold" min="0" max="100" value="30">
-                                    <div class="slider-value">30</div>
-                                </div>
-                                <div class="vad-status">
-                                    <span class="vad-indicator" id="vad-indicator">VAD: Disabled</span>
-                                </div>
-                            </div>
+                        <div class="forecast-loading" id="forecast-loading" style="display: none;">
+                            <div class="loading-spinner"></div>
+                            <span>Loading forecast...</span>
                         </div>
                     </div>
 
-                    <div id="batch-tab" class="stt-content">
-                        <!-- Batch Processing -->
-                        <div class="batch-header">
-                            <h3>Batch Audio Processing</h3>
-                            <p class="batch-info">Upload multiple audio files for batch transcription</p>
-                        </div>
-
-                        <div class="batch-upload">
-                            <div class="upload-zone" id="upload-zone">
-                                <div class="upload-icon">🎵</div>
-                                <div class="upload-text">Drop audio files here or click to browse</div>
-                                <div class="upload-formats">Supports: MP3, WAV, M4A, OGG</div>
-                                <input type="file" id="file-input" multiple accept="audio/*" hidden>
-                            </div>
-                        </div>
-
-                        <div class="batch-queue" id="batch-queue">
-                            <!-- Files will be added here -->
-                        </div>
-
-                        <div class="batch-controls">
-                            <div class="batch-settings">
-                                <div class="setting-item">
-                                    <label>
-                                        <input type="checkbox" id="batch-continuous" checked>
-                                        Process continuously
-                                    </label>
-                                </div>
-                                <div class="setting-item">
-                                    <label>
-                                        <input type="checkbox" id="batch-timestamps">
-                                        Include timestamps
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="batch-actions">
-                                <button class="batch-btn" id="batch-start-btn">
-                                    <span>🚀</span> Process All Files
-                                </button>
-                                <button class="batch-btn secondary" id="batch-stop-btn" disabled>
-                                    <span>⏹️</span> Stop Processing
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="batch-progress" id="batch-progress" style="display: none;">
-                            <div class="progress-header">
-                                <span class="progress-text">Processing files...</span>
-                                <span class="progress-percent">0%</span>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress-fill"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="history-tab" class="stt-content">
-                        <!-- History Management -->
+                    <!-- History Tab -->
+                    <div class="weather-content" data-tab="history">
                         <div class="history-header">
-                            <h3>Transcription History</h3>
+                            <h3>Weather History</h3>
                             <div class="history-controls">
-                                <select id="history-filter">
-                                    <option value="">All Time</option>
-                                    <option value="today">Today</option>
-                                    <option value="week">This Week</option>
-                                    <option value="month">This Month</option>
+                                <select id="history-period">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30">Last 30 days</option>
+                                    <option value="90">Last 3 months</option>
                                 </select>
-                                <button class="clear-history-btn" id="clear-history-btn">
-                                    <span>🗑️</span> Clear History
+                                <button class="export-btn" id="export-weather-history-btn">
+                                    <span>📤</span> Export Data
                                 </button>
                             </div>
                         </div>
 
-                        <div class="history-list" id="history-list">
-                            <!-- History items will be added here -->
+                        <div class="weather-history-chart">
+                            <canvas id="weather-history-chart"></canvas>
                         </div>
 
-                        <div class="history-stats">
-                            <div class="stat-item">
-                                <div class="stat-icon">📝</div>
-                                <div class="stat-content">
-                                    <div class="stat-number">0</div>
-                                    <div class="stat-label">Total Transcriptions</div>
-                                </div>
+                        <div class="history-list" id="weather-history-list">
+                            <!-- History entries will be populated here -->
+                        </div>
+
+                        <div class="history-loading" id="history-loading" style="display: none;">
+                            <div class="loading-spinner"></div>
+                            <span>Loading history...</span>
+                        </div>
+                    </div>
+
+                    <!-- Alerts Tab -->
+                    <div class="weather-content" data-tab="alerts">
+                        <div class="alerts-header">
+                            <h3>Weather Alerts</h3>
+                            <p class="alerts-subtitle">Important weather warnings and advisories</p>
+                        </div>
+
+                        <div class="alerts-container" id="alerts-container">
+                            <div class="no-alerts">
+                                <div class="no-alerts-icon">✅</div>
+                                <div class="no-alerts-message">No active weather alerts for your location</div>
                             </div>
-                            <div class="stat-item">
-                                <div class="stat-icon">📊</div>
-                                <div class="stat-content">
-                                    <div class="stat-number">0</div>
-                                    <div class="stat-label">Total Words</div>
+                        </div>
+
+                        <div class="alerts-settings">
+                            <h4>Alert Preferences</h4>
+                            <div class="alert-settings-grid">
+                                <div class="alert-setting">
+                                    <label class="setting-label">
+                                        <input type="checkbox" id="severe-weather-alert" checked>
+                                        <span class="checkmark"></span>
+                                        Severe Weather
+                                    </label>
                                 </div>
-                            </div>
-                            <div class="stat-item">
-                                <div class="stat-icon">🎯</div>
-                                <div class="stat-content">
-                                    <div class="stat-number">0%</div>
-                                    <div class="stat-label">Avg Confidence</div>
+                                <div class="alert-setting">
+                                    <label class="setting-label">
+                                        <input type="checkbox" id="rain-alert" checked>
+                                        <span class="checkmark"></span>
+                                        Heavy Rain
+                                    </label>
+                                </div>
+                                <div class="alert-setting">
+                                    <label class="setting-label">
+                                        <input type="checkbox" id="wind-alert" checked>
+                                        <span class="checkmark"></span>
+                                        High Winds
+                                    </label>
+                                </div>
+                                <div class="alert-setting">
+                                    <label class="setting-label">
+                                        <input type="checkbox" id="temperature-alert">
+                                        <span class="checkmark"></span>
+                                        Extreme Temperatures
+                                    </label>
+                                </div>
+                                <div class="alert-setting">
+                                    <label class="setting-label">
+                                        <input type="checkbox" id="snow-alert">
+                                        <span class="checkmark"></span>
+                                        Snow/Ice
+                                    </label>
+                                </div>
+                                <div class="alert-setting">
+                                    <label class="setting-label">
+                                        <input type="checkbox" id="fog-alert">
+                                        <span class="checkmark"></span>
+                                        Dense Fog
+                                    </label>
                                 </div>
                             </div>
                         </div>
@@ -338,6 +314,6 @@
     </footer>
 
     <script src="../js/tools.js"></script>
-    <script src="../js/stt.js"></script>
+    <script src="../js/weather.js"></script>
 </body>
 </html>

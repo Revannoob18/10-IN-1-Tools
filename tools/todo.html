@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily To-Do List - Utility Tools Hub</title>
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <style>
+        body { background: #0a0a0a !important; transition: none !important; }
+        html { background: #0a0a0a !important; }
+    </style>
+</head>
+<body>
+    <header class="tool-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="../assets/logo.svg" alt="Utility Tools Hub Logo">
+                    <span>Utility Tools Hub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../main.html">Tools</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="tool-main">
+        <div class="container">
+            <div class="tool-content">
+                <h1 class="tool-title">📝 Daily To-Do List</h1>
+                <p class="tool-description">Organize your tasks, boost productivity, and achieve your daily goals</p>
+
+                <div class="todo-container">
+                    <!-- Header Section -->
+                    <div class="todo-header">
+                        <div class="todo-tabs">
+                            <button class="tab-btn active" data-tab="today">
+                                <span class="tab-icon">📅</span>
+                                <span class="tab-text">Today</span>
+                            </button>
+                            <button class="tab-btn" data-tab="upcoming">
+                                <span class="tab-icon">📋</span>
+                                <span class="tab-text">Upcoming</span>
+                            </button>
+                            <button class="tab-btn" data-tab="completed">
+                                <span class="tab-icon">✅</span>
+                                <span class="tab-text">Completed</span>
+                            </button>
+                            <button class="tab-btn" data-tab="categories">
+                                <span class="tab-icon">🏷️</span>
+                                <span class="tab-text">Categories</span>
+                            </button>
+                        </div>
+                        <div class="todo-controls">
+                            <button class="control-btn" id="add-task-btn" title="Add New Task">
+                                <span class="add-icon">➕</span>
+                            </button>
+                            <button class="control-btn" id="filter-btn" title="Filter Tasks">
+                                <span class="filter-icon">🔍</span>
+                            </button>
+                            <button class="control-btn" id="settings-btn" title="Settings">
+                                <span class="settings-icon">⚙️</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Bar -->
+                    <div class="todo-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">📝</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="total-tasks">0</div>
+                                <div class="stat-label">Total Tasks</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">⏳</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="pending-tasks">0</div>
+                                <div class="stat-label">Pending</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="completed-tasks">0</div>
+                                <div class="stat-label">Completed</div>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="completion-rate">0%</div>
+                                <div class="stat-label">Completion Rate</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today Tab -->
+                    <div class="todo-content active" data-tab="today">
+                        <div class="task-input-section">
+                            <div class="task-input-container">
+                                <input type="text" id="task-input" placeholder="What needs to be done today?" maxlength="100">
+                                <div class="task-input-actions">
+                                    <select id="task-priority">
+                                        <option value="low">Low Priority</option>
+                                        <option value="medium" selected>Medium Priority</option>
+                                        <option value="high">High Priority</option>
+                                        <option value="urgent">Urgent</option>
+                                    </select>
+                                    <select id="task-category">
+                                        <option value="personal">Personal</option>
+                                        <option value="work">Work</option>
+                                        <option value="health">Health</option>
+                                        <option value="learning">Learning</option>
+                                        <option value="shopping">Shopping</option>
+                                        <option value="other" selected>Other</option>
+                                    </select>
+                                    <button class="add-task-primary" id="add-task-primary">Add Task</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tasks-section">
+                            <div class="tasks-header">
+                                <h3>Today's Tasks</h3>
+                                <div class="tasks-sort">
+                                    <select id="sort-tasks">
+                                        <option value="priority">Sort by Priority</option>
+                                        <option value="category">Sort by Category</option>
+                                        <option value="time">Sort by Time Added</option>
+                                        <option value="alphabetical">Sort Alphabetically</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="tasks-list" id="today-tasks">
+                                <!-- Tasks will be populated here -->
+                            </div>
+
+                            <div class="empty-state" id="empty-today">
+                                <div class="empty-icon">📝</div>
+                                <div class="empty-text">No tasks for today</div>
+                                <div class="empty-subtext">Add your first task above to get started!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Tab -->
+                    <div class="todo-content" data-tab="upcoming">
+                        <div class="upcoming-section">
+                            <div class="upcoming-header">
+                                <h3>Upcoming Tasks</h3>
+                                <button class="add-upcoming-btn" id="add-upcoming-btn">
+                                    <span class="add-icon">➕</span>
+                                    Add Upcoming Task
+                                </button>
+                            </div>
+
+                            <div class="upcoming-tasks" id="upcoming-tasks">
+                                <!-- Upcoming tasks will be populated here -->
+                            </div>
+
+                            <div class="empty-state" id="empty-upcoming">
+                                <div class="empty-icon">📅</div>
+                                <div class="empty-text">No upcoming tasks</div>
+                                <div class="empty-subtext">Plan ahead by adding future tasks!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Completed Tab -->
+                    <div class="todo-content" data-tab="completed">
+                        <div class="completed-section">
+                            <div class="completed-header">
+                                <h3>Completed Tasks</h3>
+                                <div class="completed-controls">
+                                    <select id="completed-filter">
+                                        <option value="today">Today</option>
+                                        <option value="week">This Week</option>
+                                        <option value="month">This Month</option>
+                                        <option value="all">All Time</option>
+                                    </select>
+                                    <button class="clear-completed-btn" id="clear-completed-btn">
+                                        <span class="clear-icon">🗑️</span>
+                                        Clear All
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="completed-tasks" id="completed-tasks">
+                                <!-- Completed tasks will be populated here -->
+                            </div>
+
+                            <div class="empty-state" id="empty-completed">
+                                <div class="empty-icon">✅</div>
+                                <div class="empty-text">No completed tasks yet</div>
+                                <div class="empty-subtext">Complete some tasks to see them here!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categories Tab -->
+                    <div class="todo-content" data-tab="categories">
+                        <div class="categories-section">
+                            <div class="categories-header">
+                                <h3>Task Categories</h3>
+                                <button class="add-category-btn" id="add-category-btn">
+                                    <span class="add-icon">➕</span>
+                                    Add Category
+                                </button>
+                            </div>
+
+                            <div class="categories-grid" id="categories-grid">
+                                <!-- Categories will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Task Modal -->
+                    <div class="modal" id="add-task-modal">
+                        <div class="modal-content task-modal">
+                            <div class="modal-header">
+                                <h3 id="modal-title">Add New Task</h3>
+                                <button class="close-modal" id="close-add-task">✕</button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label for="task-title">Task Title</label>
+                                    <input type="text" id="task-title" placeholder="Enter task title" maxlength="100">
+                                </div>
+                                <div class="form-group">
+                                    <label for="task-description">Description (Optional)</label>
+                                    <textarea id="task-description" placeholder="Add more details..." rows="3" maxlength="250"></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="task-due-date">Due Date</label>
+                                        <input type="date" id="task-due-date">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="task-due-time">Due Time (Optional)</label>
+                                        <input type="time" id="task-due-time">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="modal-task-priority">Priority</label>
+                                        <select id="modal-task-priority">
+                                            <option value="low">Low Priority</option>
+                                            <option value="medium">Medium Priority</option>
+                                            <option value="high">High Priority</option>
+                                            <option value="urgent">Urgent</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="modal-task-category">Category</label>
+                                        <select id="modal-task-category">
+                                            <option value="personal">Personal</option>
+                                            <option value="work">Work</option>
+                                            <option value="health">Health</option>
+                                            <option value="learning">Learning</option>
+                                            <option value="shopping">Shopping</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="task-reminder">
+                                        <span class="checkmark"></span>
+                                        Set reminder notification
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="cancel-btn" id="cancel-add-task">Cancel</button>
+                                <button class="save-btn" id="save-task">Save Task</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Modal -->
+                    <div class="modal" id="settings-modal">
+                        <div class="modal-content settings-modal">
+                            <div class="modal-header">
+                                <h3>To-Do Settings</h3>
+                                <button class="close-modal" id="close-settings">✕</button>
+                            </div>
+                            <div class="settings-content">
+                                <div class="setting-group">
+                                    <h4>General</h4>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="auto-sort">
+                                            <span class="checkmark"></span>
+                                            Auto-sort tasks by priority
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="show-completed" checked>
+                                            <span class="checkmark"></span>
+                                            Show completed tasks
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="sound-effects" checked>
+                                            <span class="checkmark"></span>
+                                            Sound effects for actions
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="setting-group">
+                                    <h4>Notifications</h4>
+                                    <div class="setting-item">
+                                        <label class="setting-label">
+                                            <input type="checkbox" id="task-reminders">
+                                            <span class="checkmark"></span>
+                                            Task due reminders
+                                        </label>
+                                    </div>
+                                    <div class="setting-item">
+                                        <label for="reminder-time">Reminder time before due (minutes)</label>
+                                        <input type="number" id="reminder-time" value="15" min="5" max="1440">
+                                    </div>
+                                </div>
+
+                                <div class="setting-group">
+                                    <h4>Data Management</h4>
+                                    <div class="setting-item">
+                                        <button class="export-btn" id="export-tasks">Export Tasks</button>
+                                        <button class="import-btn" id="import-tasks">Import Tasks</button>
+                                    </div>
+                                    <div class="setting-item">
+                                        <button class="clear-all-btn" id="clear-all-tasks">Clear All Tasks</button>
+                                    </div>
+                                </div>
+
+                                <div class="setting-actions">
+                                    <button class="save-settings" id="save-todo-settings">Save Settings</button>
+                                    <button class="reset-settings" id="reset-todo-settings">Reset to Default</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Category Modal -->
+                    <div class="modal" id="add-category-modal">
+                        <div class="modal-content category-modal">
+                            <div class="modal-header">
+                                <h3>Add New Category</h3>
+                                <button class="close-modal" id="close-add-category">✕</button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label for="category-name">Category Name</label>
+                                    <input type="text" id="category-name" placeholder="Enter category name" maxlength="30">
+                                </div>
+                                <div class="form-group">
+                                    <label for="category-color">Category Color</label>
+                                    <div class="color-options">
+                                        <button class="color-btn" data-color="#4CAF50" style="background: #4CAF50;"></button>
+                                        <button class="color-btn" data-color="#2196F3" style="background: #2196F3;"></button>
+                                        <button class="color-btn" data-color="#FF9800" style="background: #FF9800;"></button>
+                                        <button class="color-btn" data-color="#E91E63" style="background: #E91E63;"></button>
+                                        <button class="color-btn" data-color="#9C27B0" style="background: #9C27B0;"></button>
+                                        <button class="color-btn" data-color="#607D8B" style="background: #607D8B;"></button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="category-icon">Category Icon</label>
+                                    <input type="text" id="category-icon" placeholder="e.g., 📝, 💼, ❤️" maxlength="2">
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="cancel-btn" id="cancel-add-category">Cancel</button>
+                                <button class="save-btn" id="save-category">Save Category</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Utility Tools Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/todo.js"></script>
+</body>
+</html>

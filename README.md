@@ -22,7 +22,7 @@ A modern, responsive web application featuring 10 essential utility tools with a
 3. **Text-to-Speech** - Convert text to natural speech
 4. **Speech-to-Text** - Transcribe speech to text
 5. **Password Generator** - Generate secure passwords with strength checker
-6. **QR Code Generator** - Create and scan QR codes
+6. **Fitness Tracker** - Track workouts, calories, and fitness goals
 7. **BMI Calculator** - Calculate Body Mass Index
 8. **Unit Converter** - Convert between various units (length, weight, temperature)
 9. **Timer** - Countdown timer and stopwatch with lap functionality
@@ -41,8 +41,9 @@ A modern, responsive web application featuring 10 essential utility tools with a
 - **HTML5**: Semantic markup
 - **CSS3**: Advanced styling with CSS Grid, Flexbox, and animations
 - **JavaScript (ES6+)**: Modular, vanilla JavaScript
-- **External APIs**: Currency exchange rates, QR code generation
+- **External APIs**: Currency exchange rates, fitness tracking
 - **Web APIs**: Speech Synthesis, Speech Recognition, Canvas API
+- **Chart Libraries**: Chart.js for data visualization
 
 ## 📁 Project Structure
 
@@ -56,7 +57,7 @@ A modern, responsive web application featuring 10 essential utility tools with a
 │   ├── tts.html
 │   ├── stt.html
 │   ├── password.html
-│   ├── qr.html
+│   ├── fitness.html
 │   ├── bmi.html
 │   ├── unit.html
 │   ├── timer.html
@@ -103,7 +104,7 @@ A modern, responsive web application featuring 10 essential utility tools with a
 - All tools are client-side only (except currency converter which uses a free API)
 - Local storage is used to save user preferences and data
 - Progressive enhancement approach for better accessibility
-- No external dependencies except for specific tool libraries (QR codes, image compression)
+- No external dependencies except for specific tool libraries (Chart.js for fitness tracking, image compression)
 
 ## 📄 License
 

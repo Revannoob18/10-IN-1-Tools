@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayer Tracker - Utility Tools Hub</title>
+    <link rel="stylesheet" href="../css/tools.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="../assets/logo.svg" alt="Utility Tools Hub Logo">
+                    <span>Utility Tools Hub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../main.html">Tools</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="tool-container prayer-container">
+            <div class="tool-header">
+                <h1 class="tool-title">🕌 Prayer Tracker</h1>
+                <p class="tool-subtitle">Track Islamic prayer times with accurate calculations and reminders</p>
+            </div>
+
+            <!-- Location Settings -->
+            <div class="prayer-settings">
+                <div class="location-input">
+                    <h3>📍 Location Settings</h3>
+                    <div class="input-group">
+                        <input type="text" id="city-input" placeholder="Enter your city" class="form-input">
+                        <select id="country-select" class="form-input">
+                            <option value="">Select Country</option>
+                        </select>
+                        <button id="get-location-btn" class="primary-btn">📍 Use My Location</button>
+                    </div>
+                    <button id="update-location-btn" class="secondary-btn">Update Prayer Times</button>
+                </div>
+            </div>
+
+            <!-- Current Date & Hijri Date -->
+            <div class="date-display">
+                <div class="gregorian-date">
+                    <h3>📅 Gregorian Date</h3>
+                    <p id="gregorian-date">Loading...</p>
+                </div>
+                <div class="hijri-date">
+                    <h3>🌙 Hijri Date</h3>
+                    <p id="hijri-date">Loading...</p>
+                </div>
+            </div>
+
+            <!-- Prayer Times Grid -->
+            <div class="prayer-times-grid">
+                <div class="prayer-card fajr" data-prayer="Fajr">
+                    <div class="prayer-icon">🌅</div>
+                    <div class="prayer-info">
+                        <h3>Fajr</h3>
+                        <div class="prayer-time" id="fajr-time">--:--</div>
+                        <div class="prayer-status" id="fajr-status">Upcoming</div>
+                    </div>
+                </div>
+
+                <div class="prayer-card dhuhr" data-prayer="Dhuhr">
+                    <div class="prayer-icon">☀️</div>
+                    <div class="prayer-info">
+                        <h3>Dhuhr</h3>
+                        <div class="prayer-time" id="dhuhr-time">--:--</div>
+                        <div class="prayer-status" id="dhuhr-status">Upcoming</div>
+                    </div>
+                </div>
+
+                <div class="prayer-card asr" data-prayer="Asr">
+                    <div class="prayer-icon">🌇</div>
+                    <div class="prayer-info">
+                        <h3>Asr</h3>
+                        <div class="prayer-time" id="asr-time">--:--</div>
+                        <div class="prayer-status" id="asr-status">Upcoming</div>
+                    </div>
+                </div>
+
+                <div class="prayer-card maghrib" data-prayer="Maghrib">
+                    <div class="prayer-icon">🌆</div>
+                    <div class="prayer-info">
+                        <h3>Maghrib</h3>
+                        <div class="prayer-time" id="maghrib-time">--:--</div>
+                        <div class="prayer-status" id="maghrib-status">Upcoming</div>
+                    </div>
+                </div>
+
+                <div class="prayer-card isha" data-prayer="Isha">
+                    <div class="prayer-icon">🌙</div>
+                    <div class="prayer-info">
+                        <h3>Isha</h3>
+                        <div class="prayer-time" id="isha-time">--:--</div>
+                        <div class="prayer-status" id="isha-status">Upcoming</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Prayer Countdown -->
+            <div class="next-prayer-section">
+                <h3>⏰ Next Prayer</h3>
+                <div class="next-prayer-card">
+                    <div class="next-prayer-info">
+                        <div class="next-prayer-name" id="next-prayer-name">Loading...</div>
+                        <div class="next-prayer-time" id="next-prayer-time">--:--</div>
+                    </div>
+                    <div class="countdown-timer">
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="hours">00</span>
+                            <span class="countdown-label">Hours</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="minutes">00</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-value" id="seconds">00</span>
+                            <span class="countdown-label">Seconds</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prayer Tracking -->
+            <div class="prayer-tracking">
+                <h3>✅ Today's Prayer Tracking</h3>
+                <div class="tracking-grid">
+                    <div class="tracking-item" data-prayer="Fajr">
+                        <div class="tracking-icon">🌅</div>
+                        <span class="tracking-name">Fajr</span>
+                        <button class="tracking-btn" id="fajr-track" data-prayer="Fajr">Mark as Prayed</button>
+                    </div>
+                    <div class="tracking-item" data-prayer="Dhuhr">
+                        <div class="tracking-icon">☀️</div>
+                        <span class="tracking-name">Dhuhr</span>
+                        <button class="tracking-btn" id="dhuhr-track" data-prayer="Dhuhr">Mark as Prayed</button>
+                    </div>
+                    <div class="tracking-item" data-prayer="Asr">
+                        <div class="tracking-icon">🌇</div>
+                        <span class="tracking-name">Asr</span>
+                        <button class="tracking-btn" id="asr-track" data-prayer="Asr">Mark as Prayed</button>
+                    </div>
+                    <div class="tracking-item" data-prayer="Maghrib">
+                        <div class="tracking-icon">🌆</div>
+                        <span class="tracking-name">Maghrib</span>
+                        <button class="tracking-btn" id="maghrib-track" data-prayer="Maghrib">Mark as Prayed</button>
+                    </div>
+                    <div class="tracking-item" data-prayer="Isha">
+                        <div class="tracking-icon">🌙</div>
+                        <span class="tracking-name">Isha</span>
+                        <button class="tracking-btn" id="isha-track" data-prayer="Isha">Mark as Prayed</button>
+                    </div>
+                </div>
+                <div class="progress-section">
+                    <div class="progress-info">
+                        <span>Daily Progress: <span id="prayer-progress">0/5</span></span>
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Qibla Direction -->
+            <div class="qibla-section">
+                <h3>🧭 Qibla Direction</h3>
+                <div class="qibla-card">
+                    <div class="qibla-compass">
+                        <div class="compass-face">
+                            <div class="compass-needle" id="qibla-needle"></div>
+                            <div class="compass-north">N</div>
+                            <div class="compass-markings">
+                                <span class="compass-mark">0°</span>
+                                <span class="compass-mark">90°</span>
+                                <span class="compass-mark">180°</span>
+                                <span class="compass-mark">270°</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="qibla-info">
+                        <div class="qibla-direction">
+                            <span class="qibla-label">Direction:</span>
+                            <span class="qibla-value" id="qibla-direction">--°</span>
+                        </div>
+                        <div class="qibla-distance">
+                            <span class="qibla-label">Distance to Kaaba:</span>
+                            <span class="qibla-value" id="qibla-distance">-- km</span>
+                        </div>
+                        <button id="calibrate-compass" class="secondary-btn">Calibrate Compass</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prayer Reminders Settings -->
+            <div class="reminders-section">
+                <h3>🔔 Prayer Reminders</h3>
+                <div class="reminders-grid">
+                    <div class="reminder-item">
+                        <label class="reminder-label">
+                            <input type="checkbox" id="reminder-fajr" checked>
+                            <span>Fajr Reminder</span>
+                        </label>
+                        <select id="reminder-fajr-time" class="reminder-select">
+                            <option value="0">At prayer time</option>
+                            <option value="5">5 minutes before</option>
+                            <option value="10">10 minutes before</option>
+                            <option value="15">15 minutes before</option>
+                        </select>
+                    </div>
+                    <div class="reminder-item">
+                        <label class="reminder-label">
+                            <input type="checkbox" id="reminder-dhuhr" checked>
+                            <span>Dhuhr Reminder</span>
+                        </label>
+                        <select id="reminder-dhuhr-time" class="reminder-select">
+                            <option value="0">At prayer time</option>
+                            <option value="5">5 minutes before</option>
+                            <option value="10">10 minutes before</option>
+                            <option value="15">15 minutes before</option>
+                        </select>
+                    </div>
+                    <div class="reminder-item">
+                        <label class="reminder-label">
+                            <input type="checkbox" id="reminder-asr" checked>
+                            <span>Asr Reminder</span>
+                        </label>
+                        <select id="reminder-asr-time" class="reminder-select">
+                            <option value="0">At prayer time</option>
+                            <option value="5">5 minutes before</option>
+                            <option value="10">10 minutes before</option>
+                            <option value="15">15 minutes before</option>
+                        </select>
+                    </div>
+                    <div class="reminder-item">
+                        <label class="reminder-label">
+                            <input type="checkbox" id="reminder-maghrib" checked>
+                            <span>Maghrib Reminder</span>
+                        </label>
+                        <select id="reminder-maghrib-time" class="reminder-select">
+                            <option value="0">At prayer time</option>
+                            <option value="5">5 minutes before</option>
+                            <option value="10">10 minutes before</option>
+                            <option value="15">15 minutes before</option>
+                        </select>
+                    </div>
+                    <div class="reminder-item">
+                        <label class="reminder-label">
+                            <input type="checkbox" id="reminder-isha" checked>
+                            <span>Isha Reminder</span>
+                        </label>
+                        <select id="reminder-isha-time" class="reminder-select">
+                            <option value="0">At prayer time</option>
+                            <option value="5">5 minutes before</option>
+                            <option value="10">10 minutes before</option>
+                            <option value="15">15 minutes before</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="save-reminders" class="primary-btn">Save Reminder Settings</button>
+            </div>
+
+            <!-- Islamic Calendar -->
+            <div class="calendar-section">
+                <h3>📆 Islamic Calendar</h3>
+                <div class="calendar-grid">
+                    <div class="calendar-month">
+                        <h4 id="islamic-month">Loading...</h4>
+                        <div class="calendar-days" id="calendar-days">
+                            <!-- Calendar days will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="calendar-info">
+                        <div class="islamic-events">
+                            <h4>Islamic Events</h4>
+                            <div id="islamic-events-list">
+                                <!-- Islamic events will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification Modal -->
+    <div id="notification-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔔 Prayer Time Reminder</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="reminder-content">
+                    <div class="reminder-icon" id="reminder-icon">🕌</div>
+                    <h4 id="reminder-title">Time for Prayer</h4>
+                    <p id="reminder-message">It's time for your prayer. May Allah accept your prayers.</p>
+                    <div class="reminder-actions">
+                        <button id="snooze-reminder" class="secondary-btn">Snooze 5 min</button>
+                        <button id="dismiss-reminder" class="primary-btn">Dismiss</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/prayer.js"></script>
+    <script src="../js/enhanced-effects.js"></script>
+</body>
+</html>
